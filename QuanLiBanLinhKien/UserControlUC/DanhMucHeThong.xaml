@@ -1,0 +1,120 @@
+﻿<UserControl x:Class="QuanLiBanLinhKien.UserControlUC.DanhMucHeThong"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:QuanLiBanLinhKien.UserControlUC"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <materialDesign:Card Padding="16" Margin="16" Background="{DynamicResource MaterialDesignPaper}">
+        <TabControl Background="Transparent" BorderThickness="0" FontSize="13">
+       
+            <!-- Tab 4: Đơn vị sản phẩm -->
+            <TabItem Header="Đơn vị sản phẩm" Background="Black">
+                <TabItem.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="Làm mới" Command="{Binding RestarDonViCommand}" FontWeight="Bold"/>
+                    </ContextMenu>
+                </TabItem.ContextMenu>
+                <Grid Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="340"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <!-- Left: Form -->
+                    <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                        <TextBlock Text="THÔNG TIN ĐƠN VỊ" FontWeight="Bold" FontSize="18" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+                        <TextBox x:Name="txtTenDonVi"
+                                 Text="{Binding TenDonVi, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, NotifyOnValidationError=True}" 
+                                 materialDesign:HintAssist.Hint="Tên đơn vị đo" MinHeight="40" Margin="0,0,0,8"
+                                 Style="{StaticResource MaterialDesignOutlinedTextBox}"/>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                            <Button Content="+ Thêm" Command="{Binding AddCommand}" Width="90" Margin="0,0,8,0" Height="40" Background="#B3E5FC" Foreground="Black"/>
+                            <Button Content="Sửa" Command="{Binding EditCommand}" Width="90" Margin="0,0,8,0" Height="40" Background="#E0E0E0" Foreground="#616161"/>
+                            <Button Content="Xóa" Command="{Binding DeleteCommand}" Width="90" Height="40" Background="#FFCDD2" Foreground="#D32F2F"/>
+                        </StackPanel>
+                        <Border Background="#FAFAFA" BorderBrush="#E0E0E0" BorderThickness="1" Padding="10">
+                            <StackPanel>
+                                <TextBlock Text="Hướng dẫn sử dụng:" FontWeight="Bold" Margin="0,0,0,8"/>
+                                <TextBlock Text="1. Chọn một đơn vị từ danh sách để sửa hoặc xóa." TextWrapping="Wrap"/>
+                                <TextBlock Text="2. Điền tên đơn vị và mô tả, nhấn 'Thêm' để tạo đơn vị mới." TextWrapping="Wrap"/>
+                                <TextBlock Text="3. Sửa thông tin đơn vị hiện tại và nhấn 'Sửa' để cập nhật." TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                    <!-- Right: List -->
+                    <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                        <ListView x:Name="lvDonViSanPham"
+                       ItemsSource="{Binding UnitList, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                       SelectedItem="{Binding SelectedUnit, Mode=TwoWay}"
+                       FontSize="15">
+                            <ListView.View>
+                                <GridView>
+                                    <GridViewColumn Header="ID" Width="90" DisplayMemberBinding="{Binding MaDonVi}" />
+                                    <GridViewColumn Header="Tên đơn vị sản phẩm" Width="auto" DisplayMemberBinding="{Binding TenDonVi}" />
+                                </GridView>
+                            </ListView.View>
+                        </ListView>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+
+            <!-- Tab 5: Loại sản phẩm -->
+            <TabItem Header="Loại sản phẩm" Background="Black">
+                <TabItem.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="Làm mới" Command="{Binding RestarLoaiSanPhamCommand}" FontWeight="Bold"/>
+                    </ContextMenu>
+                </TabItem.ContextMenu>
+                <Grid Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="340"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <!-- Left: Form -->
+                    <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                        <TextBlock Text="THÔNG TIN LOẠI SẢN PHẨM" FontWeight="Bold" FontSize="18" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+                        <TextBox x:Name="txtTenLoaiSanPham"
+                                 Text="{Binding TenLoaiSanPham, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, NotifyOnValidationError=True}"
+                                 materialDesign:HintAssist.Hint="Tên loại sản phẩm"
+                                 MinHeight="40" Margin="0,0,0,8"
+                                 Style="{StaticResource MaterialDesignOutlinedTextBox}"/>
+                        <TextBox x:Name="txtMoTa" Text="{Binding MoTa, UpdateSourceTrigger=PropertyChanged}" 
+                      materialDesign:HintAssist.Hint="Mô tả chi tiết" MinHeight="40" Margin="0,0,0,16"
+                      Style="{StaticResource MaterialDesignOutlinedTextBox}"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                            <Button Content="+ Thêm" Command="{Binding AddLoaiSanPhamCommand}" Width="90" Margin="0,0,8,0" Height="40" Background="#B3E5FC" Foreground="Black"/>
+                            <Button Content="Sửa" Command="{Binding EditLoaiSanPhamCommand}" Width="90" Margin="0,0,8,0" Height="40" Background="#E0E0E0" Foreground="#616161"/>
+                            <Button Content="Xóa" Command="{Binding DeleteLoaiSanPhamCommand}" Width="90" Height="40" Background="#FFCDD2" Foreground="#D32F2F"/>
+                        </StackPanel>
+                        <Border Background="#FAFAFA" BorderBrush="#E0E0E0" BorderThickness="1" Padding="10">
+                            <StackPanel>
+                                <TextBlock Text="Hướng dẫn sử dụng:" FontWeight="Bold" Margin="0,0,0,8"/>
+                                <TextBlock Text="1. Chọn một loại sản phẩm từ danh sách để sửa hoặc xóa." TextWrapping="Wrap"/>
+                                <TextBlock Text="2. Điền tên loại và mô tả, nhấn 'Thêm' để tạo mới." TextWrapping="Wrap"/>
+                                <TextBlock Text="3. Sửa thông tin loại hiện tại và nhấn 'Sửa' để cập nhật." TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                    <!-- Right: List -->
+                    <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                        <ListView x:Name="lvLoaiSanPham"
+                       ItemsSource="{Binding DanhSachLoaiSanPham}"
+                       SelectedItem="{Binding SelectedLoaiSanPham, Mode=TwoWay}"
+                       FontSize="15">
+                            <ListView.View>
+                                <GridView>
+                                    <GridViewColumn Header="ID" Width="90" DisplayMemberBinding="{Binding MaLoaiSanPham}" />
+                                    <GridViewColumn Header="Tên loại sản phẩm" Width="200" DisplayMemberBinding="{Binding TenLoaiSanPham}" />
+                                    <GridViewColumn Header="Mô tả" Width="400" DisplayMemberBinding="{Binding MoTa}" />
+                                </GridView>
+                            </ListView.View>
+                        </ListView>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </materialDesign:Card>
+</UserControl>

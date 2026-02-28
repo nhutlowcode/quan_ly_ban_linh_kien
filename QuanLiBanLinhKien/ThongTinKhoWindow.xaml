@@ -1,0 +1,129 @@
+﻿<Window x:Class="QuanLiBanLinhKien.ThongTinKhoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Thống kê tồn kho" 
+        Width="830" Height="770"
+        WindowStartupLocation="CenterOwner">
+
+    <materialDesign:Card Margin="16">
+        <ScrollViewer Padding="20">
+            <StackPanel>
+                <!-- Header -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                    <materialDesign:PackIcon Kind="ChartBar" Width="32" Height="32" 
+                                             Foreground="#1976D2" Margin="0,0,12,0"/>
+                    <TextBlock Text="THỐNG KÊ TỒN KHO" FontSize="24" FontWeight="Bold" 
+                               Foreground="#1976D2" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Thống kê tổng quan -->
+                <Grid Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Tổng số sản phẩm -->
+                    <materialDesign:Card Grid.Column="0" Margin="0,0,8,0" Background="#E3F2FD">
+                        <!-- ✅ SỬA: Dùng Margin thay vì Padding -->
+                        <StackPanel Margin="16" HorizontalAlignment="Center">
+                            <materialDesign:PackIcon Kind="Package" Width="40" Height="40" 
+                                                     Foreground="#1976D2" HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding TotalProductTypes}" FontSize="24" FontWeight="Bold" 
+                                       Foreground="#1976D2" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Loại sản phẩm" FontSize="12" 
+                                       Foreground="#666666" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </materialDesign:Card>
+
+                    <!-- Tổng tồn kho -->
+                    <materialDesign:Card Grid.Column="1" Margin="4,0" Background="#E8F5E8">
+                        <!-- ✅ SỬA: Dùng Margin thay vì Padding -->
+                        <StackPanel Margin="16" HorizontalAlignment="Center">
+                            <materialDesign:PackIcon Kind="Warehouse" Width="40" Height="40" 
+                                                     Foreground="#4CAF50" HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding TotalStock}" FontSize="24" FontWeight="Bold" 
+                                       Foreground="#4CAF50" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Tổng tồn kho" FontSize="12" 
+                                       Foreground="#666666" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </materialDesign:Card>
+
+                    <!-- Tổng giá trị -->
+                    <materialDesign:Card Grid.Column="2" Margin="8,0,0,0" Background="#FFF3E0">
+                        <!-- ✅ SỬA: Dùng Margin thay vì Padding -->
+                        <StackPanel Margin="16" HorizontalAlignment="Center">
+                            <materialDesign:PackIcon Kind="CurrencyUsd" Width="40" Height="40" 
+                                                     Foreground="#FF9800" HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding TotalValue, StringFormat='{}{0:N0}'}" FontSize="20" FontWeight="Bold" 
+                                       Foreground="#FF9800" HorizontalAlignment="Center"/>
+                            <TextBlock Text="VNĐ" FontSize="16" FontWeight="Bold" 
+                                       Foreground="#FF9800" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Tổng giá trị" FontSize="12" 
+                                       Foreground="#666666" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </materialDesign:Card>
+                </Grid>
+
+                <!-- Cảnh báo -->
+                <Grid Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Hết hàng -->
+                    <materialDesign:Card Grid.Column="0" Margin="0,0,8,0" Background="#FFEBEE">
+                        <!-- ✅ SỬA: Dùng Margin thay vì Padding -->
+                        <StackPanel Margin="16" HorizontalAlignment="Center">
+                            <materialDesign:PackIcon Kind="AlertCircle" Width="32" Height="32" 
+                                                     Foreground="#F44336" HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding OutOfStockItems}" FontSize="20" FontWeight="Bold" 
+                                       Foreground="#F44336" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Sản phẩm hết hàng" FontSize="12" 
+                                       Foreground="#666666" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </materialDesign:Card>
+
+                    <!-- Sắp hết -->
+                    <materialDesign:Card Grid.Column="1" Margin="8,0,0,0" Background="#FFF8E1">
+                        <!-- ✅ SỬA: Dùng Margin thay vì Padding -->
+                        <StackPanel Margin="16" HorizontalAlignment="Center">
+                            <materialDesign:PackIcon Kind="Warning" Width="32" Height="32" 
+                                                     Foreground="#FF9800" HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding LowStockItems}" FontSize="20" FontWeight="Bold" 
+                                       Foreground="#FF9800" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Sản phẩm sắp hết" FontSize="12" 
+                                       Foreground="#666666" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </materialDesign:Card>
+                </Grid>
+
+                <!-- Top sản phẩm có giá trị cao -->
+                <materialDesign:Card Margin="0,0,0,20">
+                    <!-- ✅ SỬA: Dùng Margin thay vì Padding -->
+                    <StackPanel Margin="16">
+                        <TextBlock Text="TOP 5 SẢN PHẨM CÓ GIÁ TRỊ TỒN KHO CAO NHẤT" 
+                                   FontWeight="Bold" FontSize="14" Foreground="#1976D2" Margin="0,0,0,12"/>
+                        <DataGrid ItemsSource="{Binding TopValueProducts}" 
+                                  AutoGenerateColumns="False" IsReadOnly="True"
+                                  HeadersVisibility="Column" CanUserSortColumns="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Sản phẩm" Binding="{Binding ProductName}" Width="*"/>
+                                <DataGridTextColumn Header="Tồn kho" Binding="{Binding Stock}" Width="80"/>
+                                <DataGridTextColumn Header="Đơn giá" Binding="{Binding UnitPrice, StringFormat='{}{0:N0}'}" Width="100"/>
+                                <DataGridTextColumn Header="Tổng giá trị" Binding="{Binding TotalValue, StringFormat='{}{0:N0}'}" Width="120"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </materialDesign:Card>
+
+                <!-- Nút đóng -->
+                <Button Content="Đóng" IsCancel="True" HorizontalAlignment="Right" 
+                        Style="{StaticResource MaterialDesignRaisedButton}" Click="CloseButton_Click"/>
+            </StackPanel>
+        </ScrollViewer>
+    </materialDesign:Card>
+</Window>

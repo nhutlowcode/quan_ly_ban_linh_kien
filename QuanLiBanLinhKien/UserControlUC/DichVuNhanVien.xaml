@@ -1,0 +1,284 @@
+﻿<UserControl x:Class="QuanLiBanLinhKien.UserControlUC.DichVuNhanVien"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:QuanLiBanLinhKien.UserControlUC"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d">
+    <Grid>
+        <materialDesign:Card Background="{DynamicResource MaterialDesignPaper}" Margin="16">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header -->
+                <Border Grid.Row="0" Background="#03a9f5" Padding="16,12" Margin="0,0,0,16" CornerRadius="4">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <materialDesign:PackIcon Kind="Tools" 
+                                             Width="32" Height="32" 
+                                             VerticalAlignment="Center"
+                                             Foreground="White"/>
+
+                        <StackPanel Grid.Column="1" Margin="16,0,0,0">
+                            <TextBlock Text="DỊCH VỤ TẠI GEAR STORE"
+                                   FontSize="20"
+                                   FontWeight="Bold"
+                                   Foreground="White"/>
+                            <TextBlock Text="Danh sách dịch vụ sửa chữa đang được cung cấp"
+                                   FontSize="13"
+                                   Foreground="White"
+                                   Opacity="0.8"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                
+                <!-- DataGrid with Services -->
+                <materialDesign:Card Grid.Row="2" UniformCornerRadius="4" Margin="0,0,0,16">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- DataGrid Header -->
+                        <Grid Grid.Row="0" Background="#F5F5F5" >
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Text="DANH SÁCH DỊCH VỤ" 
+                                   FontWeight="Medium" 
+                                   FontSize="14"
+                                   VerticalAlignment="Center"/>
+
+                            <TextBlock Grid.Column="1" 
+                                   Text="{Binding DanhSachDichVu.Count, StringFormat=Tổng số: {0}}"
+                                   VerticalAlignment="Center"
+                                   FontSize="12" 
+                                   Margin="0,0,8,0"/>
+                        </Grid>
+
+                        <!-- DataGrid Content -->
+                        <DataGrid Grid.Row="1"
+                              ItemsSource="{Binding DanhSachDichVu}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              SelectionMode="Single"
+                              BorderThickness="0"
+                              RowHeight="60"
+                              Padding="0,4"
+                              GridLinesVisibility="Horizontal"
+                              AlternatingRowBackground="#F9F9F9"
+                              Background="White"
+                              HorizontalScrollBarVisibility="Auto">
+
+                            <DataGrid.Resources>
+                                <!-- Style cho header -->
+                                <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource {x:Type DataGridColumnHeader}}">
+                                    <Setter Property="Background" Value="White"/>
+                                    <Setter Property="Foreground" Value="#333333"/>
+                                    <Setter Property="BorderBrush" Value="#E0E0E0"/>
+                                    <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                                    <Setter Property="Padding" Value="12,14"/>
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                </Style>
+
+                                <!-- Style mặc định cho các cell -->
+                                <Style x:Key="CenteredCellStyle" TargetType="{x:Type TextBlock}">
+                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                    <Setter Property="HorizontalAlignment" Value="Center"/>
+                                    <Setter Property="TextAlignment" Value="Center"/>
+                                    <Setter Property="Padding" Value="8,4"/>
+                                </Style>
+                            </DataGrid.Resources>
+
+                            <DataGrid.Columns>
+                                <!-- Mã dịch vụ -->
+                                <DataGridTextColumn Header="Mã dịch vụ" 
+                                             Binding="{Binding MaDichVu}" 
+                                             Width="80">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource CenteredCellStyle}">
+                                            <Setter Property="FontWeight" Value="Medium"/>
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
+
+                                <!-- Tên dịch vụ -->
+                                <DataGridTextColumn Header="Tên dịch vụ" 
+                                             Binding="{Binding TenDichVu}" 
+                                             Width="230">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource CenteredCellStyle}">
+                                            <Setter Property="HorizontalAlignment" Value="Left"/>
+                                            <Setter Property="TextAlignment" Value="Left"/>
+                                            <Setter Property="Padding" Value="16,4,8,4"/>
+                                            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                            <Setter Property="FontWeight" Value="Medium"/>
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
+
+                                <!-- Giá dịch vụ -->
+                                <DataGridTemplateColumn Header="Giá dịch vụ" Width="130">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border Background="#E3F2FD" 
+                                                CornerRadius="16" 
+                                                Padding="12,6" 
+                                                Margin="8"
+                                                MinWidth="110"
+                                                HorizontalAlignment="Center">
+                                                <TextBlock Text="{Binding DonGia, StringFormat='{}{0:N0} đ'}" 
+                                                       FontWeight="Medium"
+                                                       Foreground="#1565C0"
+                                                       HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+
+                                <!-- Mô tả -->
+                                <DataGridTextColumn Header="Mô tả" 
+                                             Binding="{Binding MoTa}" 
+                                             Width="300">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource CenteredCellStyle}">
+                                            <Setter Property="HorizontalAlignment" Value="Left"/>
+                                            <Setter Property="TextAlignment" Value="Left"/>
+                                            <Setter Property="Padding" Value="16,4,8,4"/>
+                                            <Setter Property="TextWrapping" Value="Wrap"/>
+                                            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
+
+                                <!-- Trạng thái -->
+                                <DataGridTemplateColumn Header="Trạng thái" Width="170">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border Background="#E8F5E9" 
+                                                CornerRadius="16" 
+                                                Padding="12,6" 
+                                                Margin="8"
+                                                MinWidth="100"
+                                                HorizontalAlignment="Center">
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                    <Ellipse Width="8" Height="8" Fill="#2E7D32" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="Đang cung cấp" 
+                                                           FontWeight="Medium"
+                                                           Foreground="#2E7D32"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+
+                            <!-- Row Style -->
+                            <DataGrid.RowStyle>
+                                <Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}">
+                                    <Setter Property="BorderThickness" Value="0"/>
+                                    <Setter Property="Margin" Value="0"/>
+                                    <Setter Property="Background" Value="Transparent"/>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="#F5F5F5"/>
+                                        </Trigger>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter Property="Background" Value="#E3F2FD"/>
+                                            <Setter Property="BorderThickness" Value="0"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGrid.RowStyle>
+
+                            <!-- Empty Data Template -->
+                            <DataGrid.Style>
+                                <Style TargetType="DataGrid">
+                                    <Style.Triggers>
+                                        <Trigger Property="HasItems" Value="False">
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate>
+                                                        <Grid Background="White" Height="300">
+                                                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                                <materialDesign:PackIcon Kind="Tools" 
+                                                                               Width="64" Height="64" 
+                                                                               Foreground="#BDBDBD" 
+                                                                               HorizontalAlignment="Center"/>
+                                                                <TextBlock Text="Không có dịch vụ nào"
+                                                                  HorizontalAlignment="Center"
+                                                                  Margin="0,16,0,0"
+                                                                  FontSize="18"
+                                                                  Foreground="#757575"/>
+                                                                <TextBlock Text="Dịch vụ hiện có sẽ được hiển thị tại đây"
+                                                                  HorizontalAlignment="Center"
+                                                                  Margin="0,8,0,0"
+                                                                  FontSize="14"
+                                                                  Foreground="#9E9E9E"/>
+                                                            </StackPanel>
+                                                        </Grid>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGrid.Style>
+                        </DataGrid>
+                    </Grid>
+                </materialDesign:Card>
+
+                <!-- Footer Information -->
+                <Grid Grid.Row="3">
+                    <materialDesign:Card UniformCornerRadius="4" Background="#FFFDE7">
+                        <Grid Margin="16,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <materialDesign:PackIcon Kind="InformationOutline" 
+                                                 Width="24" Height="24" 
+                                                 Foreground="#FFA000"
+                                                 VerticalAlignment="Top"/>
+
+                            <StackPanel Grid.Column="1" Margin="16,0,0,0">
+                                <TextBlock Text="Hướng dẫn sử dụng" 
+                                       FontWeight="Medium" 
+                                       FontSize="14"
+                                       Foreground="#F57F17"/>
+
+                                <TextBlock TextWrapping="Wrap" Margin="0,8,0,0">
+                                    <Run Text="• "/>
+                                    <Run FontWeight="Medium">Danh sách dịch vụ:</Run>
+                                    <Run Text=" Hiển thị tất cả các dịch vụ sửa chữa hiện có trong hệ thống."/>
+                                </TextBlock>
+
+                                <TextBlock TextWrapping="Wrap" Margin="0,4,0,0" FontStyle="Italic">
+                                    <Run Text="Lưu ý: Chỉ quản lý mới có quyền thêm/sửa/xóa dịch vụ. Nhân viên chỉ có quyền xem thông tin."/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Grid>
+                    </materialDesign:Card>
+                </Grid>
+            </Grid>
+        </materialDesign:Card>
+    </Grid>
+</UserControl>

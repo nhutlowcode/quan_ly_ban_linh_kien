@@ -1,0 +1,312 @@
+﻿<UserControl x:Class="QuanLiBanLinhKien.UserControlUC.Kho"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:QuanLiBanLinhKien.UserControlUC"
+             xmlns:converter="clr-namespace:QuanLiBanLinhKien.Converter"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes" 
+             mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <converter:LowStockConverter x:Key="LowStockConverter"/>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <converter:InverseBooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter"/>
+
+        <!-- Stock Status Colors -->
+        <SolidColorBrush x:Key="NormalStockBrush" Color="#4CAF50"/>
+        <SolidColorBrush x:Key="LowStockBrush" Color="#FF9800"/>
+        <SolidColorBrush x:Key="OutOfStockBrush" Color="#F44336"/>
+    </UserControl.Resources>
+
+    <Grid Background="#F5F5F5">
+        <materialDesign:Card Padding="24" Margin="16" Background="White" materialDesign:ElevationAssist.Elevation="Dp2">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>  <!-- Row mới cho toolbar -->
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header Section -->
+                <Grid Grid.Row="0" Margin="0,0,0,24">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal">
+                        <Border Width="48" Height="48" CornerRadius="24" Margin="0,0,16,0" Background="#1976D2">
+                            <materialDesign:PackIcon Kind="Warehouse" Width="28" Height="28" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Quản lý tồn kho" FontSize="24" FontWeight="Bold" Foreground="#1976D2"/>
+                            <TextBlock Text="Theo dõi và quản lý số lượng hàng hóa trong kho" FontSize="14" Foreground="#757575"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Status Indicators -->
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                        <materialDesign:Chip Background="#F44336" Foreground="White" Margin="0,0,8,0">
+                            <materialDesign:Chip.Icon>
+                                <materialDesign:PackIcon Kind="AlertCircle" Width="18" Height="18" Margin="0"/>
+                            </materialDesign:Chip.Icon>
+                            <materialDesign:Chip.Content>
+                                <TextBlock Text="{Binding OutOfStockCount, StringFormat='Hết hàng: {0}'}"/>
+                            </materialDesign:Chip.Content>
+                        </materialDesign:Chip>
+                        <materialDesign:Chip Background="#FF9800" Foreground="White">
+                            <materialDesign:Chip.Icon>
+                                <materialDesign:PackIcon Kind="Warning" Width="18" Height="18" Margin="0"/>
+                            </materialDesign:Chip.Icon>
+                            <materialDesign:Chip.Content>
+                                <TextBlock Text="{Binding LowStockCount, StringFormat='Sắp hết: {0}'}"/>
+                            </materialDesign:Chip.Content>
+                        </materialDesign:Chip>
+                    </StackPanel>
+                    
+                </Grid>
+                
+
+                <!-- Filter Section -->
+                <Grid Grid.Row="1" Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <ComboBox Grid.Column="0" Width="200" Margin="0,0,16,0" 
+                              ItemsSource="{Binding LoaiSanPhamFilterList}" 
+                              SelectedItem="{Binding SelectedLoaiTonKho, Mode=TwoWay}" 
+                              DisplayMemberPath="TenLoaiSanPham" 
+                              materialDesign:HintAssist.Hint="Tất cả"
+                              Style="{StaticResource MaterialDesignOutlinedComboBox}"/>
+
+                    <TextBox Grid.Column="1" Margin="0,0,16,0" 
+                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" 
+                             materialDesign:HintAssist.Hint="Tìm kiếm sản phẩm..."
+                             Style="{StaticResource MaterialDesignOutlinedTextBox}"/>
+
+                    <Button Grid.Column="2" Content="Làm mới" 
+                            Command="{Binding RefreshTonKhoCommand}" 
+                             Foreground="White" 
+                            Padding="16,8" Height="40"/>
+                </Grid>
+
+                <!-- Toggle Options -->
+                <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,0,0,16">
+                    <CheckBox Content="Chỉ hiển thị hàng hết" IsChecked="{Binding ShowOutOfStockOnly}" Margin="0,0,24,0"/>
+                    <CheckBox Content="Chỉ hiển thị hàng sắp hết" IsChecked="{Binding ShowLowStockOnly}"/>
+                </StackPanel>
+
+                <!-- Thống kê and Xuất báo cáo buttons -->
+                <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,16" HorizontalAlignment="Right">
+                    <!-- ✅ SỬA: Chỉ dùng Button.Content, không dùng Content attribute -->
+                    <Button Command="{Binding ViewStatisticsCommand}"
+                            Style="{StaticResource MaterialDesignOutlinedButton}"
+                            Margin="0,0,8,0" Padding="12,8">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="ChartLine" Width="16" Height="16" Margin="0,0,4,0" Foreground="#03a9f4"/>
+                            <TextBlock Text="Thống kê"/>
+                        </StackPanel>
+                    </Button>
+                    
+                    <!-- ✅ SỬA: Chỉ dùng Button.Content, không dùng Content attribute -->
+                    <Button Command="{Binding ExportInventoryReportCommand}"
+                            Style="{StaticResource MaterialDesignRaisedButton}"
+                            Background="#4CAF50" Foreground="White" 
+                            Padding="12,8" 
+                            IsEnabled="{Binding IsExportingReport, Converter={StaticResource InverseBooleanConverter}}">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="FileExcel" Width="16" Height="16" Margin="0,0,4,0"/>
+                            <TextBlock Text="Xuất Excel"/>
+                            <materialDesign:PackIcon Kind="Loading" Width="16" Height="16" Margin="4,0,0,0"
+                                                     Visibility="{Binding IsExportingReport, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <materialDesign:PackIcon.RenderTransform>
+                                    <RotateTransform/>
+                                </materialDesign:PackIcon.RenderTransform>
+                                <materialDesign:PackIcon.Style>
+                                    <Style TargetType="materialDesign:PackIcon">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsExportingReport}" Value="True">
+                                                <DataTrigger.EnterActions>
+                                                    <BeginStoryboard>
+                                                        <Storyboard RepeatBehavior="Forever">
+                                                            <DoubleAnimation Storyboard.TargetProperty="RenderTransform.Angle"
+                                                                             From="0" To="360" Duration="0:0:1"/>
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </DataTrigger.EnterActions>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </materialDesign:PackIcon.Style>
+                            </materialDesign:PackIcon>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <!-- Empty State -->
+                <Grid Grid.Row="4" 
+                      Visibility="{Binding HasNoData, Converter={StaticResource BooleanToVisibilityConverter}}"
+                      Margin="0,40,0,0">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <materialDesign:PackIcon Kind="PackageVariantClosed" 
+                                                 Width="100" Height="100" 
+                                                 Foreground="#E0E0E0" 
+                                                 HorizontalAlignment="Center"/>
+                        <TextBlock Text="Không có sản phẩm nào trong kho" 
+                                   FontSize="18" 
+                                   FontWeight="Medium" 
+                                   Foreground="#9E9E9E" 
+                                   HorizontalAlignment="Center" 
+                                   Margin="0,16,0,8"/>
+                        <TextBlock Text="Hãy thêm sản phẩm mới hoặc kiểm tra lại bộ lọc" 
+                                   FontSize="14" 
+                                   Foreground="#BDBDBD" 
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Enhanced DataGrid with colored rows -->
+                <DataGrid Grid.Row="4" 
+                          ItemsSource="{Binding DanhSachTonKho}" 
+                          AutoGenerateColumns="False" 
+                          CanUserAddRows="False" 
+                          CanUserDeleteRows="False" 
+                          IsReadOnly="True" 
+                          RowHeight="65" 
+                          HeadersVisibility="Column" 
+                          BorderThickness="1"
+                          BorderBrush="#E0E0E0"
+                          Margin="0,0,0,16"
+                          Background="White"
+                          Visibility="{Binding HasNoData, Converter={StaticResource InverseBooleanToVisibilityConverter}}"
+                          materialDesign:DataGridAssist.CellPadding="16,8"
+                          Style="{StaticResource MaterialDesignDataGrid}">
+
+                    <DataGrid.Resources>
+                        <Style x:Key="HeaderStyle" TargetType="DataGridColumnHeader">
+                            <Setter Property="Background" Value="#F5F5F5"/>
+                            <Setter Property="Foreground" Value="#212121"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                            <Setter Property="Padding" Value="16,12"/>
+                            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+                            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                        </Style>
+
+                        <Style x:Key="CellStyle" TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                            <Setter Property="Padding" Value="8,0"/>
+                        </Style>
+
+                        <Style x:Key="CenterAlignCellStyle" TargetType="TextBlock" BasedOn="{StaticResource CellStyle}">
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+                            <Setter Property="TextAlignment" Value="Center"/>
+                        </Style>
+
+                        <Style x:Key="RightAlignCellStyle" TargetType="TextBlock" BasedOn="{StaticResource CellStyle}">
+                            <Setter Property="HorizontalAlignment" Value="Right"/>
+                            <Setter Property="TextAlignment" Value="Right"/>
+                        </Style>
+
+                        <Style x:Key="StockCellStyle" TargetType="TextBlock" BasedOn="{StaticResource CenterAlignCellStyle}">
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="Foreground" Value="{StaticResource NormalStockBrush}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding TonKho}" Value="0">
+                                    <Setter Property="Foreground" Value="{StaticResource OutOfStockBrush}"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding TonKho, Converter={StaticResource LowStockConverter}}" Value="True">
+                                    <Setter Property="Foreground" Value="{StaticResource LowStockBrush}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+
+                        <Style x:Key="RowStyle" TargetType="DataGridRow">
+                            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#F5F5F5"/>
+                                </Trigger>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="#E3F2FD"/>
+                                    <Setter Property="BorderBrush" Value="#2196F3"/>
+                                </Trigger>
+                                <DataTrigger Binding="{Binding TonKho}" Value="0">
+                                    <Setter Property="Background" Value="#FFEBEE"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding TonKho, Converter={StaticResource LowStockConverter}}" Value="True">
+                                    <Setter Property="Background" Value="#FFF3E0"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.Resources>
+
+                    <DataGrid.RowStyle>
+                        <StaticResource ResourceKey="RowStyle"/>
+                    </DataGrid.RowStyle>
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Sản phẩm" 
+                                            Width="*" 
+                                            Binding="{Binding TenSanPham}" 
+                                            HeaderStyle="{StaticResource HeaderStyle}"
+                                            ElementStyle="{StaticResource CellStyle}"/>
+
+                        <DataGridTextColumn Header="Mã SP" 
+                                            Width="90" 
+                                            Binding="{Binding MaSanPham}" 
+                                            HeaderStyle="{StaticResource HeaderStyle}"
+                                            ElementStyle="{StaticResource CenterAlignCellStyle}"/>
+
+                        <DataGridTextColumn Header="Loại" 
+                                            Width="120" 
+                                            Binding="{Binding Loai}" 
+                                            HeaderStyle="{StaticResource HeaderStyle}"
+                                            ElementStyle="{StaticResource CellStyle}"/>
+
+                        <DataGridTextColumn Header="Tồn kho" 
+                                            Width="90" 
+                                            Binding="{Binding TonKho}" 
+                                            HeaderStyle="{StaticResource HeaderStyle}"
+                                            ElementStyle="{StaticResource StockCellStyle}"/>
+
+                        <DataGridTextColumn Header="Đơn giá" 
+                                            Width="140" 
+                                            Binding="{Binding DonGia, StringFormat={}{0:N0} VNĐ}" 
+                                            HeaderStyle="{StaticResource HeaderStyle}"
+                                            ElementStyle="{StaticResource RightAlignCellStyle}"/>
+
+                        <DataGridTextColumn Header="Giá bán" 
+                                            Width="140" 
+                                            Binding="{Binding GiaBan, StringFormat={}{0:N0} VNĐ}" 
+                                            HeaderStyle="{StaticResource HeaderStyle}"
+                                            ElementStyle="{StaticResource RightAlignCellStyle}"/>
+
+                        <DataGridTemplateColumn Header="Thao tác" 
+                                               Width="90" 
+                                               HeaderStyle="{StaticResource HeaderStyle}">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Command="{Binding DataContext.XemChiTietCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}" 
+                                            CommandParameter="{Binding}" 
+                                            Style="{StaticResource MaterialDesignIconButton}">
+                                        <materialDesign:PackIcon Kind="InformationOutline" 
+                                                                 Width="24" Height="24" 
+                                                                 Foreground="#1976D2"/>
+                                    </Button>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </materialDesign:Card>
+    </Grid>
+</UserControl>

@@ -1,0 +1,1177 @@
+﻿<UserControl x:Class="QuanLiBanLinhKien.UserControlUC.Tongquan"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:QuanLiBanLinhKien.UserControlUC"
+             xmlns:converter="clr-namespace:QuanLiBanLinhKien.Converter"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes" 
+             xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
+             mc:Ignorable="d"
+             d:DesignHeight="720" d:DesignWidth="1200"
+             DataContext="{StaticResource TongquanVM}">
+
+    <UserControl.Resources>
+        <!-- ✅ TỐI ƪU: Style tiêu đề chính với font size nhỏ hơn -->
+        <Style x:Key="HeaderTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
+            <Setter Property="Foreground">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#1976D2" Offset="0"/>
+                        <GradientStop Color="#42A5F5" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ✅ TỐI ƪU: Style tiêu đề phụ nhỏ hơn -->
+        <Style x:Key="SubHeaderTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#424242"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+        </Style>
+
+        <!-- ✅ TỐI ƪU: Style card với margin nhỏ hơn -->
+        <Style x:Key="AnimatedCard" TargetType="materialDesign:Card">
+            <Setter Property="Margin" Value="6"/>
+            <Setter Property="UniformCornerRadius" Value="8"/>
+            <Setter Property="materialDesign:ElevationAssist.Elevation" Value="Dp3"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+            <Setter Property="RenderTransform">
+                <Setter.Value>
+                    <ScaleTransform ScaleX="1" ScaleY="1"/>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="materialDesign:ElevationAssist.Elevation" Value="Dp5"/>
+                    <Trigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="(RenderTransform).(ScaleTransform.ScaleX)"
+                                                 To="1.02" Duration="0:0:0.15">
+                                    <DoubleAnimation.EasingFunction>
+                                        <QuadraticEase EasingMode="EaseOut"/>
+                                    </DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                                <DoubleAnimation Storyboard.TargetProperty="(RenderTransform).(ScaleTransform.ScaleY)"
+                                                 To="1.02" Duration="0:0:0.15">
+                                    <DoubleAnimation.EasingFunction>
+                                        <QuadraticEase EasingMode="EaseOut"/>
+                                    </DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.EnterActions>
+                    <Trigger.ExitActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="(RenderTransform).(ScaleTransform.ScaleX)"
+                                                 To="1" Duration="0:0:0.15">
+                                    <DoubleAnimation.EasingFunction>
+                                        <QuadraticEase EasingMode="EaseOut"/>
+                                    </DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                                <DoubleAnimation Storyboard.TargetProperty="(RenderTransform).(ScaleTransform.ScaleY)"
+                                                 To="1" Duration="0:0:0.15">
+                                    <DoubleAnimation.EasingFunction>
+                                        <QuadraticEase EasingMode="EaseOut"/>
+                                    </DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.ExitActions>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- ✅ TỐI ƪU: Style nút với kích thước nhỏ hơn -->
+        <Style x:Key="DashboardButtonStyle" TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}">
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Margin" Value="4,0"/>
+            <Setter Property="Padding" Value="10,4"/>
+            <Setter Property="materialDesign:ButtonAssist.CornerRadius" Value="6"/>
+            <Setter Property="materialDesign:ElevationAssist.Elevation" Value="Dp2"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#1976D2" Offset="0"/>
+                        <GradientStop Color="#2196F3" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="BorderBrush">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#1976D2" Offset="0"/>
+                        <GradientStop Color="#2196F3" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <!-- ✅ TỐI ƪU: Style cho filter card với padding nhỏ hơn -->
+        <Style x:Key="FilterCardStyle" TargetType="materialDesign:Card">
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#FAFAFA" Offset="0"/>
+                        <GradientStop Color="#F5F5F5" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="UniformCornerRadius" Value="6"/>
+            <Setter Property="materialDesign:ElevationAssist.Elevation" Value="Dp1"/>
+            <Setter Property="Padding" Value="12,6"/>
+        </Style>
+
+        <!-- ✅ TỐI ƪU: Style cho navigation buttons nhỏ hơn -->
+        <Style x:Key="MonthNavigationButtonStyle" TargetType="Button" BasedOn="{StaticResource MaterialDesignIconButton}">
+            <Setter Property="Width" Value="28"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="Margin" Value="3,0"/>
+            <Setter Property="Background" Value="#F5F5F5"/>
+            <Setter Property="Foreground" Value="#1976D2"/>
+            <Setter Property="materialDesign:ButtonAssist.CornerRadius" Value="14"/>
+        </Style>
+
+        <!-- Converters -->
+        <BooleanToVisibilityConverter x:Key="BoolToVisConverter"/>
+        <converter:InverseBooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter"/>
+        <converter:StringEqualityToBoolConverter x:Key="StringEqualityToBoolConverter"/>
+    </UserControl.Resources>
+
+    <!-- ✅ TỐI ƪU: Background với margin nhỏ hơn -->
+    <materialDesign:Card Margin="4" 
+                         UniformCornerRadius="10" 
+                         materialDesign:ElevationAssist.Elevation="Dp4">
+        <materialDesign:Card.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#FAFAFA" Offset="0"/>
+                <GradientStop Color="#F0F0F0" Offset="1"/>
+            </LinearGradientBrush>
+        </materialDesign:Card.Background>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" 
+                      HorizontalScrollBarVisibility="Disabled" 
+                      Padding="12,10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- ✅ TỐI ƪU: Header với kích thước nhỏ hơn -->
+                <materialDesign:Card Grid.Row="0" 
+                                     Margin="0,0,0,12" 
+                                     UniformCornerRadius="8"
+                                     materialDesign:ElevationAssist.Elevation="Dp2">
+                    <materialDesign:Card.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="White" Offset="0"/>
+                            <GradientStop Color="#F8F9FA" Offset="1"/>
+                        </LinearGradientBrush>
+                    </materialDesign:Card.Background>
+
+                    <Grid Margin="12,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Tiêu đề trang với kích thước nhỏ hơn -->
+                        <StackPanel Orientation="Horizontal" Grid.Column="0" VerticalAlignment="Center">
+                            <Border Width="32" Height="32" 
+                                    CornerRadius="16" 
+                                    Margin="0,0,10,0">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#1976D2" Offset="0"/>
+                                        <GradientStop Color="#42A5F5" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <materialDesign:PackIcon Kind="ViewDashboard" 
+                                                        Width="20" Height="20" 
+                                                        Foreground="White" 
+                                                        HorizontalAlignment="Center" 
+                                                        VerticalAlignment="Center" Margin="0"/>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Dashboard Tổng Quan" Style="{StaticResource HeaderTextStyle}"/>
+                                <TextBlock Text="{Binding CurrentDateTime}" 
+                                           FontSize="11" 
+                                           Foreground="#757575"
+                                           FontWeight="Medium"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- ✅ TỐI ƪU: User profile với kích thước nhỏ hơn -->
+                        <materialDesign:Card Grid.Column="1" 
+                                             UniformCornerRadius="6" 
+                                             materialDesign:ElevationAssist.Elevation="Dp1"
+                                             Padding="0">
+                            <materialDesign:Card.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="White" Offset="0"/>
+                                    <GradientStop Color="#F5F5F5" Offset="1"/>
+                                </LinearGradientBrush>
+                            </materialDesign:Card.Background>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="10,6">
+                                    <Border Width="28" Height="28" CornerRadius="14">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                <GradientStop Color="#1976D2" Offset="0"/>
+                                                <GradientStop Color="#42A5F5" Offset="1"/>
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                        <materialDesign:PackIcon Kind="AccountCircle" 
+                                                                Width="20" Height="20" 
+                                                                Foreground="White" 
+                                                                HorizontalAlignment="Center" 
+                                                                VerticalAlignment="Center" Margin="0"/>
+                                    </Border>
+                                    <StackPanel Margin="8,0,10,0" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding CurrentUserName}" 
+                                                   FontWeight="Bold" 
+                                                   FontSize="12"
+                                                   Foreground="#212121"/>
+                                        <TextBlock Text="{Binding CurrentUserRole}" 
+                                                   FontSize="10" 
+                                                   Foreground="#757575"/>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <Rectangle Grid.Column="0" HorizontalAlignment="Right" Width="1" 
+                                          Fill="#E0E0E0" Margin="0,6" VerticalAlignment="Stretch"/>
+
+                                <Button Grid.Column="1" 
+                                        Command="{Binding LogoutCommand}"
+                                        Style="{StaticResource MaterialDesignFlatButton}" 
+                                        Foreground="#1976D2"
+                                        Margin="4,0,4,0"
+                                        Padding="6,3"
+                                        FontSize="11"
+                                        ToolTip="Đăng xuất">
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon Kind="Logout" Width="16" Height="16" VerticalAlignment="Center" Foreground="#03a9f5"/>
+                                        <TextBlock Text="Đăng xuất" Margin="4,0,0,0" VerticalAlignment="Center" FontWeight="Medium"/>
+                                    </StackPanel>
+                                </Button>
+                            </Grid>
+                        </materialDesign:Card>
+                    </Grid>
+                </materialDesign:Card>
+
+                <!-- ✅ TỐI ƪU: Bộ lọc với kích thước nhỏ hơn -->
+                <Grid Grid.Row="1" Margin="0,0,0,12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Bộ lọc thời gian -->
+                        <materialDesign:Card Grid.Column="0" 
+                                             Style="{StaticResource FilterCardStyle}"
+                                             HorizontalAlignment="Left">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="FilterVariant" 
+                                                         Width="16" Height="16" 
+                                                         Foreground="#1976D2" 
+                                                         VerticalAlignment="Center" 
+                                                         Margin="0,0,8,0"/>
+                                <TextBlock Text="Thống kê theo:" 
+                                           VerticalAlignment="Center" 
+                                           FontWeight="SemiBold" 
+                                           FontSize="12"
+                                           Foreground="#424242"
+                                           Margin="0,0,12,0"/>
+                                <RadioButton Content="Ngày" 
+                                             Margin="0,0,10,0" 
+                                             IsChecked="{Binding SelectedStatisticPeriod, Mode=TwoWay, Converter={StaticResource StringEqualityToBoolConverter}, ConverterParameter=Ngày}"
+                                             VerticalAlignment="Center"
+                                             FontWeight="Medium"
+                                             FontSize="11"/>
+                                <RadioButton Content="Tuần" 
+                                             Margin="0,0,10,0" 
+                                             IsChecked="{Binding SelectedStatisticPeriod, Mode=TwoWay, Converter={StaticResource StringEqualityToBoolConverter}, ConverterParameter=Tuần}"
+                                             VerticalAlignment="Center"
+                                             FontWeight="Medium"
+                                             FontSize="11"/>
+                                <RadioButton Content="Tháng" 
+                                             Margin="0,0,10,0" 
+                                             IsChecked="{Binding SelectedStatisticPeriod, Mode=TwoWay, Converter={StaticResource StringEqualityToBoolConverter}, ConverterParameter=Tháng}"
+                                             VerticalAlignment="Center"
+                                             FontWeight="Medium"
+                                             FontSize="11"/>
+                                <RadioButton Content="Năm" 
+                                             Margin="0,0,10,0"
+                                             IsChecked="{Binding SelectedStatisticPeriod, Mode=TwoWay, Converter={StaticResource StringEqualityToBoolConverter}, ConverterParameter=Năm}"
+                                             VerticalAlignment="Center"
+                                             FontWeight="Medium"
+                                             FontSize="11"/>
+                                <RadioButton Content="Tùy chọn" 
+                                             IsChecked="{Binding SelectedStatisticPeriod, Mode=TwoWay, Converter={StaticResource StringEqualityToBoolConverter}, ConverterParameter=Tùy chọn}"
+                                             VerticalAlignment="Center"
+                                             FontWeight="Medium"
+                                             FontSize="11"/>
+                            </StackPanel>
+                        </materialDesign:Card>
+
+                        <!-- Các nút công cụ -->
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Style="{StaticResource DashboardButtonStyle}" 
+                                    Command="{Binding RefreshCommand}"
+                                    ToolTip="Làm mới dữ liệu">
+                                <StackPanel Orientation="Horizontal">
+                                    <materialDesign:PackIcon Kind="Refresh" 
+                                                             Width="14" Height="14" 
+                                                             VerticalAlignment="Center" 
+                                                             Margin="0,0,4,0"/>
+                                    <TextBlock Text="Làm mới" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            
+                           
+                            
+                            <Button Style="{StaticResource DashboardButtonStyle}" 
+                                    Command="{Binding ExportReportCommand}"
+                                    ToolTip="Xuất báo cáo">
+                                <StackPanel Orientation="Horizontal">
+                                    <materialDesign:PackIcon Kind="FileExport" 
+                                                             Width="14" Height="14" 
+                                                             VerticalAlignment="Center" 
+                                                             Margin="0,0,4,0"/>
+                                    <TextBlock Text="Xuất báo cáo" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Panel chọn khoảng thời gian tùy chọn -->
+                    <materialDesign:Card Grid.Row="2" 
+                                         Style="{StaticResource FilterCardStyle}"
+                                         Visibility="{Binding IsCustomPeriodSelected, Converter={StaticResource BoolToVisConverter}}"
+                                         HorizontalAlignment="Left">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="CalendarRange" 
+                                                     Width="16" Height="16" 
+                                                     Foreground="#1976D2" 
+                                                     VerticalAlignment="Center" 
+                                                     Margin="0,0,8,0"/>
+
+                            <TextBlock Text="Từ ngày:" 
+                                       VerticalAlignment="Center" 
+                                       FontWeight="SemiBold" 
+                                       FontSize="11"
+                                       Margin="0,0,4,0"/>
+
+                            <DatePicker SelectedDate="{Binding CustomStartDate, Mode=TwoWay}" 
+                                        Width="140"
+                                        Style="{StaticResource MaterialDesignOutlinedDatePicker}"
+                                        materialDesign:HintAssist.Hint="Ngày bắt đầu"
+                                        VerticalAlignment="Center"
+                                        FontSize="11"
+                                        Margin="0,0,12,0"/>
+
+                            <TextBlock Text="Đến ngày:" 
+                                       VerticalAlignment="Center" 
+                                       FontWeight="SemiBold" 
+                                       FontSize="11"
+                                       Margin="0,0,4,0"/>
+
+                            <DatePicker SelectedDate="{Binding CustomEndDate, Mode=TwoWay}" 
+                                        Width="140"
+                                        Style="{StaticResource MaterialDesignOutlinedDatePicker}"
+                                        materialDesign:HintAssist.Hint="Ngày kết thúc"
+                                        VerticalAlignment="Center"
+                                        FontSize="11"
+                                        Margin="0,0,12,0"/>
+
+                            <Button Command="{Binding ApplyCustomPeriodCommand}"
+                                    Style="{StaticResource DashboardButtonStyle}"
+                                    Content="Áp dụng"
+                                    VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </materialDesign:Card>
+                </Grid>
+
+                <!-- ✅ TỐI ƪU: Thống kê chính với kích thước nhỏ hơn -->
+                <Grid Grid.Row="2" Margin="0,0,0,12">
+                    <UniformGrid Columns="4" 
+                                 Visibility="{Binding IsLoadingStatistics, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
+
+                        <!-- Card Nhập hàng -->
+                        <materialDesign:Card Style="{StaticResource AnimatedCard}">
+                            <materialDesign:Card.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#E3F2FD" Offset="0"/>
+                                    <GradientStop Color="#BBDEFB" Offset="1"/>
+                                </LinearGradientBrush>
+                            </materialDesign:Card.Background>
+                            <Grid Margin="12">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <Grid Grid.Row="0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Border Width="32" Height="32" CornerRadius="16">
+                                            <Border.Background>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                    <GradientStop Color="#1976D2" Offset="0"/>
+                                                    <GradientStop Color="#42A5F5" Offset="1"/>
+                                                </LinearGradientBrush>
+                                            </Border.Background>
+                                            <materialDesign:PackIcon Kind="PackageVariant" 
+                                                                     Width="18" Height="18" 
+                                                                     Foreground="White" 
+                                                                     HorizontalAlignment="Center" 
+                                                                     VerticalAlignment="Center" Margin="0"/>
+                                        </Border>
+                                        <StackPanel Margin="8,0,0,0">
+                                            <TextBlock Text="Nhập hàng" 
+                                                       FontWeight="Bold" 
+                                                       FontSize="12" 
+                                                       Foreground="#0D47A1"/>
+                                            <TextBlock Text="{Binding PeriodDisplayName}" 
+                                                       FontSize="10" 
+                                                       Foreground="#1976D2"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Grid>
+
+                                <TextBlock Text="{Binding SoLanNhapKho}" 
+                                           Grid.Row="1" 
+                                           FontWeight="Bold" 
+                                           FontSize="22" 
+                                           Foreground="#0D47A1" 
+                                           Margin="0,8,0,4"/>
+
+                                <StackPanel Grid.Row="2" Orientation="Horizontal">
+                                    <materialDesign:PackIcon Kind="{Binding NhapKhoTrendIcon}" 
+                                                             Foreground="{Binding NhapKhoTrendColor}" 
+                                                             VerticalAlignment="Center"
+                                                             Width="12" Height="12"/>
+                                    <TextBlock Text="{Binding NhapKhoChangePercent, StringFormat={}{0:+0.0;-0.0;0}% so với kỳ trước}" 
+                                               Margin="4,0,0,0" 
+                                               Foreground="{Binding NhapKhoTrendColor}"
+                                               FontWeight="Medium"
+                                               FontSize="10"/>
+                                </StackPanel>
+                            </Grid>
+                        </materialDesign:Card>
+
+                        <!-- Card Doanh thu -->
+                        <materialDesign:Card Style="{StaticResource AnimatedCard}">
+                            <materialDesign:Card.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#E8F5E9" Offset="0"/>
+                                    <GradientStop Color="#C8E6C9" Offset="1"/>
+                                </LinearGradientBrush>
+                            </materialDesign:Card.Background>
+                            <Grid Margin="12">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <Grid Grid.Row="0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Border Width="32" Height="32" CornerRadius="16">
+                                            <Border.Background>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                    <GradientStop Color="#43A047" Offset="0"/>
+                                                    <GradientStop Color="#66BB6A" Offset="1"/>
+                                                </LinearGradientBrush>
+                                            </Border.Background>
+                                            <materialDesign:PackIcon Kind="CashMultiple" 
+                                                                     Width="18" Height="18" 
+                                                                     Foreground="White" 
+                                                                     HorizontalAlignment="Center" 
+                                                                     VerticalAlignment="Center" Margin="0"/>
+                                        </Border>
+                                        <StackPanel Margin="8,0,0,0">
+                                            <TextBlock Text="Doanh thu" 
+                                                       FontWeight="Bold" 
+                                                       FontSize="12" 
+                                                       Foreground="#2E7D32"/>
+                                            <TextBlock Text="{Binding PeriodDisplayName}" 
+                                                       FontSize="10" 
+                                                       Foreground="#43A047"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Grid>
+
+                                <TextBlock Text="{Binding DoanhThuThang, StringFormat={}{0:N0} đ}" 
+                                           Grid.Row="1" 
+                                           FontWeight="Bold" 
+                                           FontSize="20" 
+                                           Foreground="#2E7D32" 
+                                           Margin="0,8,0,4"/>
+
+                                <StackPanel Grid.Row="2" Orientation="Horizontal">
+                                    <materialDesign:PackIcon Kind="{Binding DoanhThuTrendIcon}" 
+                                                             Foreground="{Binding DoanhThuTrendColor}" 
+                                                             VerticalAlignment="Center"
+                                                             Width="12" Height="12"/>
+                                    <TextBlock Text="{Binding DoanhThuChangePercent, StringFormat={}{0:+0.0;-0.0;0}% so với kỳ trước}" 
+                                               Margin="4,0,0,0" 
+                                               Foreground="{Binding DoanhThuTrendColor}"
+                                               FontWeight="Medium"
+                                               FontSize="10"/>
+                                </StackPanel>
+                            </Grid>
+                        </materialDesign:Card>
+
+                        <!-- Card Tồn kho -->
+                        <materialDesign:Card Style="{StaticResource AnimatedCard}">
+                            <materialDesign:Card.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#FFF8E1" Offset="0"/>
+                                    <GradientStop Color="#FFECB3" Offset="1"/>
+                                </LinearGradientBrush>
+                            </materialDesign:Card.Background>
+                            <Grid Margin="12">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <Grid Grid.Row="0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Border Width="32" Height="32" CornerRadius="16">
+                                            <Border.Background>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                    <GradientStop Color="#FF9800" Offset="0"/>
+                                                    <GradientStop Color="#FFB74D" Offset="1"/>
+                                                </LinearGradientBrush>
+                                            </Border.Background>
+                                            <materialDesign:PackIcon Kind="Warehouse" 
+                                                                     Width="18" Height="18" 
+                                                                     Foreground="White" 
+                                                                     HorizontalAlignment="Center" 
+                                                                     VerticalAlignment="Center" Margin="0"/>
+                                        </Border>
+                                        <StackPanel Margin="8,0,0,0">
+                                            <TextBlock Text="Tồn kho" 
+                                                       FontWeight="Bold" 
+                                                       FontSize="12" 
+                                                       Foreground="#E65100"/>
+                                            <TextBlock Text="{Binding PeriodDisplayName}" 
+                                                       FontSize="10" 
+                                                       Foreground="#FF9800"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Grid>
+
+                                <TextBlock Text="{Binding TongSoLuongTonKho}" 
+                                           Grid.Row="1" 
+                                           FontWeight="Bold" 
+                                           FontSize="22" 
+                                           Foreground="#E65100" 
+                                           Margin="0,8,0,4"/>
+
+                                <StackPanel Grid.Row="2" Orientation="Horizontal">
+                                    <materialDesign:PackIcon Kind="{Binding TonKhoTrendIcon}" 
+                                                             Foreground="{Binding TonKhoTrendColor}" 
+                                                             VerticalAlignment="Center"
+                                                             Width="12" Height="12"/>
+                                    <TextBlock Text="{Binding TonKhoChangePercent, StringFormat={}{0:+0.0;-0.0;0}% so với kỳ trước}" 
+                                               Margin="4,0,0,0" 
+                                               Foreground="{Binding TonKhoTrendColor}"
+                                               FontWeight="Medium"
+                                               FontSize="10"/>
+                                </StackPanel>
+                            </Grid>
+                        </materialDesign:Card>
+
+                        <!-- Card Khách hàng -->
+                        <materialDesign:Card Style="{StaticResource AnimatedCard}">
+                            <materialDesign:Card.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#F3E5F5" Offset="0"/>
+                                    <GradientStop Color="#E1BEE7" Offset="1"/>
+                                </LinearGradientBrush>
+                            </materialDesign:Card.Background>
+                            <Grid Margin="12">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <Grid Grid.Row="0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Border Width="32" Height="32" CornerRadius="16">
+                                            <Border.Background>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                    <GradientStop Color="#9C27B0" Offset="0"/>
+                                                    <GradientStop Color="#BA68C8" Offset="1"/>
+                                                </LinearGradientBrush>
+                                            </Border.Background>
+                                            <materialDesign:PackIcon Kind="AccountGroup" 
+                                                                     Width="18" Height="18" 
+                                                                     Foreground="White" 
+                                                                     HorizontalAlignment="Center" 
+                                                                     VerticalAlignment="Center" Margin="0"/>
+                                        </Border>
+                                        <StackPanel Margin="8,0,0,0">
+                                            <TextBlock Text="Khách hàng" 
+                                                       FontWeight="Bold" 
+                                                       FontSize="12" 
+                                                       Foreground="#7B1FA2"/>
+                                            <TextBlock Text="{Binding PeriodDisplayName}" 
+                                                       FontSize="10" 
+                                                       Foreground="#9C27B0"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Grid>
+
+                                <TextBlock Text="{Binding TongKhachHang}" 
+                                           Grid.Row="1" 
+                                           FontWeight="Bold" 
+                                           FontSize="22" 
+                                           Foreground="#7B1FA2" 
+                                           Margin="0,8,0,4"/>
+
+                                <StackPanel Grid.Row="2" Orientation="Horizontal">
+                                    <materialDesign:PackIcon Kind="{Binding KhachHangTrendIcon}" 
+                                                             Foreground="{Binding KhachHangTrendColor}" 
+                                                             VerticalAlignment="Center"
+                                                             Width="12" Height="12"/>
+                                    <TextBlock Text="{Binding KhachHangChangePercent, StringFormat={}{0:+0.0;-0.0;0}% so với kỳ trước}" 
+                                               Margin="4,0,0,0" 
+                                               Foreground="{Binding KhachHangTrendColor}"
+                                               FontWeight="Medium"
+                                               FontSize="10"/>
+                                </StackPanel>
+                            </Grid>
+                        </materialDesign:Card>
+                    </UniformGrid>
+
+                    <!-- Loading overlay -->
+                    <Grid Visibility="{Binding IsLoadingStatistics, Converter={StaticResource BoolToVisConverter}}"
+                          Background="#80FFFFFF">
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <ProgressBar IsIndeterminate="True" 
+                                         Width="60" 
+                                         Height="6" 
+                                         Style="{StaticResource MaterialDesignCircularProgressBar}"/>
+                            <TextBlock Text="Đang tải thống kê..." 
+                                       Margin="0,12,0,0" 
+                                       FontWeight="Medium" 
+                                       FontSize="12"
+                                       Foreground="#757575"/>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+
+                <!-- ✅ TỐI ƪU: Khu vực biểu đồ và thông tin bổ sung - Layout compact hơn -->
+                <Grid Grid.Row="3">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="8*"/>
+                        <ColumnDefinition Width="2*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- ✅ BIỂU ĐỒ CHÍNH - TĂNG KÍCH THƯỚC VÀ GIẢM MARGIN -->
+                    <materialDesign:Card Grid.Column="0" 
+                         Margin="0,0,4,0" 
+                         UniformCornerRadius="8" 
+                         Padding="8"
+                         materialDesign:ElevationAssist.Elevation="Dp4">
+                        <materialDesign:Card.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="White" Offset="0"/>
+                                <GradientStop Color="#FAFAFA" Offset="1"/>
+                            </LinearGradientBrush>
+                        </materialDesign:Card.Background>
+
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Header biểu đồ - Giảm khoảng cách -->
+                            <Grid Grid.Row="0" Margin="0,0,0,4">
+                                <StackPanel Orientation="Horizontal">
+                                    <materialDesign:PackIcon Kind="ChartLine" 
+                                             Width="16" Height="16" 
+                                             Foreground="#1976D2" 
+                                             VerticalAlignment="Center"
+                                             Margin="0,0,8,0"/>
+                                    <TextBlock Text="📊 Biểu đồ doanh thu &amp; nhập hàng" 
+                               FontWeight="Bold" 
+                               FontSize="13" 
+                               Foreground="#424242"
+                               VerticalAlignment="Center"/>
+                                </StackPanel>
+
+                                <ComboBox Width="100" 
+                          HorizontalAlignment="Right" 
+                          Style="{StaticResource MaterialDesignOutlinedComboBox}" 
+                          materialDesign:HintAssist.Hint="Chọn năm"
+                          ItemsSource="{Binding AvailableYears}"
+                          SelectedItem="{Binding SelectedYear}"
+                          FontSize="11"/>
+                            </Grid>
+
+                            <!-- ✅ BIỂU ĐỒ - TĂNG HEIGHT VÀ GIẢM MARGIN -->
+                            <Grid Grid.Row="1" Height="320">
+                                <lvc:CartesianChart Visibility="{Binding IsChartLoading, Converter={StaticResource InverseBooleanToVisibilityConverter}}"
+                                    Margin="0,4,0,4"
+                                    LegendLocation="Bottom"
+                                    Series="{Binding ChartSeries}"
+                                    AnimationsSpeed="0:0:0.8"
+                                    Hoverable="True"
+                                    DisableAnimations="False">
+
+                                    <!-- ✅ Trục X với style đẹp hơn -->
+                                    <lvc:CartesianChart.AxisX>
+                                        <lvc:Axis Title="Tháng" 
+                                  Labels="{Binding Labels}" 
+                                  FontSize="11"
+                                  FontWeight="Medium"
+                                  Foreground="#616161"/>
+                                    </lvc:CartesianChart.AxisX>
+
+                                    <!-- ✅ Dual Y-Axis: Trục chính (bên trái) cho Nhập hàng & Tồn kho -->
+                                    <lvc:CartesianChart.AxisY>
+                                        <lvc:Axis Title="Số lượng" 
+                                  FontSize="11"
+                                  FontWeight="Medium"
+                                  Foreground="#616161"
+                                  Position="LeftBottom"/>
+                                        <!-- ✅ Trục phụ (bên phải) cho Doanh thu -->
+                                        <lvc:Axis Title="Doanh thu (triệu VNĐ)" 
+                                  FontSize="11"
+                                  FontWeight="Medium"
+                                  Foreground="#4CAF50"
+                                  Position="RightTop"/>
+                                    </lvc:CartesianChart.AxisY>
+
+                                    <!-- ✅ THÊM: Custom DataTooltip để hiển thị thông tin chi tiết -->
+                                    <lvc:CartesianChart.DataTooltip>
+                                        <lvc:DefaultTooltip Background="#2C3E50" 
+                                            Foreground="White"
+                                            BorderBrush="#34495E"
+                                            BorderThickness="1"
+                                            CornerRadius="6"
+                                            FontSize="12"
+                                            FontWeight="Medium"
+                                            Padding="8,6"
+                                            SelectionMode="OnlySender">
+                                            <lvc:DefaultTooltip.Style>
+                                                <Style TargetType="lvc:DefaultTooltip">
+                                                    <Setter Property="Effect">
+                                                        <Setter.Value>
+                                                            <DropShadowEffect ShadowDepth="3" 
+                                                              BlurRadius="8" 
+                                                              Color="Black" 
+                                                              Opacity="0.3"/>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </Style>
+                                            </lvc:DefaultTooltip.Style>
+                                        </lvc:DefaultTooltip>
+                                    </lvc:CartesianChart.DataTooltip>
+                                </lvc:CartesianChart>
+
+                                <!-- Loading animation -->
+                                <StackPanel Visibility="{Binding IsChartLoading, Converter={StaticResource BoolToVisConverter}}"
+                            HorizontalAlignment="Center" 
+                            VerticalAlignment="Center">
+                                    <ProgressBar IsIndeterminate="True" 
+                                 Width="50" 
+                                 Height="50" 
+                                 Style="{StaticResource MaterialDesignCircularProgressBar}"
+                                 Foreground="#1976D2"/>
+                                    <TextBlock Text="Đang tải biểu đồ..." 
+                               Margin="0,16,0,0" 
+                               Foreground="#757575"
+                               FontWeight="Medium"
+                               FontSize="12"
+                               HorizontalAlignment="Center"/>
+                                </StackPanel>
+
+                                <!-- Empty state -->
+                                <StackPanel Visibility="{Binding HasNoChartData, Converter={StaticResource BoolToVisConverter}}"
+                            HorizontalAlignment="Center" 
+                            VerticalAlignment="Center">
+                                    <materialDesign:PackIcon Kind="ChartLineVariant" 
+                                             Width="48" Height="48" 
+                                             Foreground="#BDBDBD" 
+                                             HorizontalAlignment="Center"/>
+                                    <TextBlock Text="Không có dữ liệu biểu đồ" 
+                               Margin="0,12,0,0" 
+                               Foreground="#757575"
+                               FontWeight="Medium"
+                               FontSize="13"
+                               HorizontalAlignment="Center"/>
+                                    <TextBlock Text="Vui lòng chọn năm khác hoặc kiểm tra dữ liệu" 
+                               Margin="0,4,0,0" 
+                               Foreground="#9E9E9E"
+                               FontSize="11"
+                               HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- ✅ CẢI TIẾN: Chú thích biểu đồ với icon và màu sắc đẹp hơn -->
+                            <StackPanel Grid.Row="2" 
+                                        Orientation="Horizontal" 
+                                        HorizontalAlignment="Center"
+                                        Margin="0,12,0,0">
+                                
+                                <!-- Nhập hàng -->
+                                <Border Background="#1976D2" 
+                                        Width="14" Height="14" 
+                                        CornerRadius="3" 
+                                        Margin="0,0,6,0"/>
+                                <TextBlock Text="Nhập hàng" 
+                                           FontSize="11" 
+                                           FontWeight="Medium"
+                                           Foreground="#424242"
+                                           VerticalAlignment="Center" 
+                                           Margin="0,0,16,0"/>
+
+                                <!-- Doanh thu -->
+                                <Ellipse Fill="#4CAF50" 
+                                         Width="14" Height="14" 
+                                         Margin="0,0,6,0"/>
+                                <TextBlock Text="Doanh thu (triệu)" 
+                                           FontSize="11" 
+                                           FontWeight="Medium"
+                                           Foreground="#424242"
+                                           VerticalAlignment="Center" 
+                                           Margin="0,0,16,0"/>
+
+                                <!-- Tồn kho -->
+                                <Border Background="#FF9800" 
+                                        Width="14" Height="14" 
+                                        CornerRadius="3" 
+                                        Margin="0,0,6,0"/>
+                                <TextBlock Text="Tồn kho" 
+                                           FontSize="11" 
+                                           FontWeight="Medium"
+                                           Foreground="#424242"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+                    </materialDesign:Card>
+
+                    <!-- ✅ TỐI ƪU: Panel thông tin bổ sung với kích thước lớn hơn để lấp đầy khoảng trống -->
+                    <StackPanel Grid.Column="1">
+                        <!-- Sản phẩm bán chạy -->
+                        <materialDesign:Card UniformCornerRadius="8" 
+                                             Margin="0,0,0,8" 
+                                             Cursor="Hand"
+                                             materialDesign:ElevationAssist.Elevation="Dp3">
+                            <materialDesign:Card.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#E1F5FE" Offset="0"/>
+                                    <GradientStop Color="#B3E5FC" Offset="1"/>
+                                </LinearGradientBrush>
+                            </materialDesign:Card.Background>
+                            <Grid Margin="10">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <Grid Grid.Row="0" Margin="0,0,0,6">
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon Kind="TrophyAward" 
+                                                                 Width="16" Height="16" 
+                                                                 Foreground="#0288D1" 
+                                                                 VerticalAlignment="Center"/>
+                                        <TextBlock Text="🏆 Top sản phẩm bán chạy" 
+                                                   Margin="6,0,0,0" 
+                                                   FontWeight="Bold" 
+                                                   FontSize="12" 
+                                                   Foreground="#0288D1" 
+                                                   VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- ✅ MÌNH RỘNG: Tăng MaxHeight và hiển thị nhiều sản phẩm hơn -->
+                                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" MaxHeight="160">
+                                    <ItemsControl ItemsSource="{Binding TopProducts}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Background="White" 
+                                                        CornerRadius="4" 
+                                                        Margin="0,0,0,6" 
+                                                        Padding="8">
+                                                    <Grid>
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="Auto"/>
+                                                            <RowDefinition Height="Auto"/>
+                                                        </Grid.RowDefinitions>
+                                                        
+                                                        <!-- Tên sản phẩm với màu nổi bật -->
+                                                        <TextBlock Grid.Row="0"
+                                                                   Text="{Binding TenSanPham}" 
+                                                                   FontSize="11" 
+                                                                   FontWeight="Bold"
+                                                                   Foreground="#0277BD"
+                                                                   TextTrimming="CharacterEllipsis"
+                                                                   Margin="0,0,0,2"/>
+                                                        
+                                                        <!-- Thông tin số lượng bán với icon -->
+                                                        <StackPanel Grid.Row="1" Orientation="Horizontal">
+                                                            <materialDesign:PackIcon Kind="TrendingUp" 
+                                                                                     Width="12" Height="12" 
+                                                                                     Foreground="#4CAF50" 
+                                                                                     VerticalAlignment="Center"/>
+                                                            <TextBlock Text="{Binding SoLuongBan, StringFormat={}{0} sản phẩm đã bán}" 
+                                                                       FontSize="10" 
+                                                                       Foreground="#4CAF50"
+                                                                       FontWeight="Medium"
+                                                                       Margin="4,0,0,0"
+                                                                       VerticalAlignment="Center"/>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </Grid>
+                        </materialDesign:Card>
+
+                        <!-- Dịch vụ nổi bật -->
+                        <materialDesign:Card UniformCornerRadius="8" 
+                                             Margin="0,0,0,8" 
+                                             Cursor="Hand"
+                                             materialDesign:ElevationAssist.Elevation="Dp3">
+                            <materialDesign:Card.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#FCE4EC" Offset="0"/>
+                                    <GradientStop Color="#F8BBD9" Offset="1"/>
+                                </LinearGradientBrush>
+                            </materialDesign:Card.Background>
+                            <Grid Margin="10">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <Grid Grid.Row="0" Margin="0,0,0,6">
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon Kind="StarCircleOutline" 
+                                                                 Width="16" Height="16" 
+                                                                 Foreground="#D81B60" 
+                                                                 VerticalAlignment="Center"/>
+                                        <TextBlock Text="⭐ Dịch vụ nổi bật" 
+                                                   Margin="6,0,0,0" 
+                                                   FontWeight="Bold" 
+                                                   FontSize="12" 
+                                                   Foreground="#D81B60" 
+                                                   VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- ✅ MÌNH RỘNG: Tăng MaxHeight và hiển thị nhiều dịch vụ hơn -->
+                                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" MaxHeight="140">
+                                    <ItemsControl ItemsSource="{Binding FeaturedServices}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Background="White" 
+                                                        CornerRadius="4" 
+                                                        Margin="0,0,0,6" 
+                                                        Padding="8">
+                                                    <Grid>
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="Auto"/>
+                                                            <RowDefinition Height="Auto"/>
+                                                        </Grid.RowDefinitions>
+                                                        
+                                                        <!-- Tên dịch vụ -->
+                                                        <TextBlock Grid.Row="0"
+                                                                   Text="{Binding TenDichVu}" 
+                                                                   FontSize="11" 
+                                                                   FontWeight="Bold"
+                                                                   Foreground="#C2185B"
+                                                                   TextTrimming="CharacterEllipsis"
+                                                                   Margin="0,0,0,2"/>
+                                                        
+                                                        <!-- Giá dịch vụ với icon -->
+                                                        <StackPanel Grid.Row="1" Orientation="Horizontal">
+                                                            <materialDesign:PackIcon Kind="CurrencyUsd" 
+                                                                                     Width="12" Height="12" 
+                                                                                     Foreground="#FF9800" 
+                                                                                     VerticalAlignment="Center"/>
+                                                            <TextBlock Text="{Binding GiaDichVu, StringFormat={}{0:N0} VNĐ}" 
+                                                                       FontSize="10" 
+                                                                       Foreground="#FF9800"
+                                                                       FontWeight="Medium"
+                                                                       Margin="4,0,0,0"
+                                                                       VerticalAlignment="Center"/>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </Grid>
+                        </materialDesign:Card>
+
+                        <!-- Thông báo hệ thống -->
+                        <materialDesign:Card UniformCornerRadius="8" 
+                                             materialDesign:ElevationAssist.Elevation="Dp3" 
+                                             Cursor="Hand">
+                            <materialDesign:Card.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#FFFDE7" Offset="0"/>
+                                    <GradientStop Color="#FFF9C4" Offset="1"/>
+                                </LinearGradientBrush>
+                            </materialDesign:Card.Background>
+                            <Grid Margin="10">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <Grid Grid.Row="0" Margin="0,0,0,6">
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon Kind="BellRingOutline" 
+                                                                 Width="16" Height="16" 
+                                                                 Foreground="#FBC02D" 
+                                                                 VerticalAlignment="Center"/>
+                                        <TextBlock Text="🔔 Thông báo hệ thống" 
+                                                   Margin="6,0,0,0" 
+                                                   FontWeight="Bold" 
+                                                   FontSize="12" 
+                                                   Foreground="#FBC02D" 
+                                                   VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- ✅ MÌNH RỘNG: Tăng MaxHeight để hiển thị nhiều thông báo hơn -->
+                                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" MaxHeight="180">
+                                    <ItemsControl ItemsSource="{Binding SystemNotifications}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Background="White" 
+                                                        CornerRadius="4" 
+                                                        Margin="0,0,0,6" 
+                                                        Padding="8">
+                                                    <Grid>
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="Auto"/>
+                                                            <RowDefinition Height="Auto"/>
+                                                            <RowDefinition Height="Auto"/>
+                                                        </Grid.RowDefinitions>
+
+                                                        <!-- Header với icon và tiêu đề -->
+                                                        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,4">
+                                                            <materialDesign:PackIcon Kind="{Binding BieuTuong}" 
+                                                                                     Width="14" Height="14"
+                                                                                     VerticalAlignment="Center"
+                                                                                     Margin="0,0,6,0">
+                                                                <materialDesign:PackIcon.Style>
+                                                                    <Style TargetType="materialDesign:PackIcon">
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding LoaiThongBao}" Value="ThongTin">
+                                                                                <Setter Property="Foreground" Value="#2196F3"/>
+                                                                            </DataTrigger>
+                                                                            <DataTrigger Binding="{Binding LoaiThongBao}" Value="CanhBao">
+                                                                                <Setter Property="Foreground" Value="#FF9800"/>
+                                                                            </DataTrigger>
+                                                                            <DataTrigger Binding="{Binding LoaiThongBao}" Value="LoiHong">
+                                                                                <Setter Property="Foreground" Value="#F44336"/>
+                                                                            </DataTrigger>
+                                                                            <DataTrigger Binding="{Binding LoaiThongBao}" Value="KhuyenMai">
+                                                                                <Setter Property="Foreground" Value="#9C27B0"/>
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </materialDesign:PackIcon.Style>
+                                                            </materialDesign:PackIcon>
+
+                                                            <TextBlock Text="{Binding Title}" 
+                                                                       FontWeight="Bold"
+                                                                       FontSize="11"
+                                                                       VerticalAlignment="Center">
+                                                                <TextBlock.Style>
+                                                                    <Style TargetType="TextBlock">
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding LoaiThongBao}" Value="ThongTin">
+                                                                                <Setter Property="Foreground" Value="#2196F3"/>
+                                                                            </DataTrigger>
+                                                                            <DataTrigger Binding="{Binding LoaiThongBao}" Value="CanhBao">
+                                                                                <Setter Property="Foreground" Value="#FF9800"/>
+                                                                            </DataTrigger>
+                                                                            <DataTrigger Binding="{Binding LoaiThongBao}" Value="LoiHong">
+                                                                                <Setter Property="Foreground" Value="#F44336"/>
+                                                                            </DataTrigger>
+                                                                            <DataTrigger Binding="{Binding LoaiThongBao}" Value="KhuyenMai">
+                                                                                <Setter Property="Foreground" Value="#9C27B0"/>
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </TextBlock.Style>
+                                                            </TextBlock>
+                                                        </StackPanel>
+
+                                                        <!-- Nội dung thông báo -->
+                                                        <TextBlock Grid.Row="1"
+                                                                   Text="{Binding Message}" 
+                                                                   TextWrapping="Wrap" 
+                                                                   FontSize="10"
+                                                                   Foreground="#616161"
+                                                                   Margin="0,0,0,4"
+                                                                   LineHeight="14"/>
+                                                        
+                                                        <!-- Thời gian thông báo -->
+                                                        <TextBlock Grid.Row="2"
+                                                                   Text="{Binding CreatedAt, StringFormat='Thời gian: {0:dd/MM/yyyy HH:mm}'}" 
+                                                                   FontSize="9"
+                                                                   Foreground="#9E9E9E"
+                                                                   FontStyle="Italic"
+                                                                   HorizontalAlignment="Right"/>
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </Grid>
+                        </materialDesign:Card>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </ScrollViewer>
+    </materialDesign:Card>
+</UserControl>

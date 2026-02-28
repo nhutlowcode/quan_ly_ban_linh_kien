@@ -1,0 +1,639 @@
+﻿<UserControl x:Class="QuanLiBanLinhKien.UserControlUC.HoaDon"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:converter="clr-namespace:QuanLiBanLinhKien.Converter"
+             mc:Ignorable="d"
+             d:DesignHeight="700" d:DesignWidth="1100"
+             Background="{DynamicResource MaterialDesignPaper}">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <converter:StringEmptyToVisibilityConverter x:Key="StringEmptyToVisibilityConverter"/>
+            <converter:NullValueToVisibilityConverter x:Key="NullValueToVisibilityConverter"/>
+            <converter:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+            <converter:InverseBooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter"/>
+            <!-- Thêm style mới cho các nút -->
+            <Style x:Key="ActionButtonStyle" TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}">
+                <Setter Property="Height" Value="40"/>
+                <Setter Property="materialDesign:ButtonAssist.CornerRadius" Value="4"/>
+                <Setter Property="Padding" Value="8,0"/>
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="FontWeight" Value="Medium"/>
+                <Setter Property="Effect">
+                    <Setter.Value>
+                        <DropShadowEffect BlurRadius="3" ShadowDepth="1" Color="#30000000" Opacity="0.3"/>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Style cho card -->
+            <Style x:Key="CardStyle" TargetType="Border">
+                <Setter Property="CornerRadius" Value="12"/>
+                
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid>
+        <Border Margin="16"
+                Background="White"
+                CornerRadius="16"
+                
+                Padding="24">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header & Filter -->
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0" Text="QUẢN LÝ HÓA ĐƠN"
+                               FontSize="28" FontWeight="Bold"
+                               Foreground="{DynamicResource PrimaryHueMidBrush}"
+                               VerticalAlignment="Center"
+                               Margin="0,0,32,0"/>
+
+                    <!-- Bộ lọc và tìm kiếm -->
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="20,0,0,0">
+                        <!-- Ô tìm kiếm -->
+                        <Border BorderThickness="1" BorderBrush="#E0E0E0" CornerRadius="4" Width="250" Height="40" Margin="0,0,16,0">
+                            <Grid>
+                                <TextBox Padding="34,0,8,0" BorderThickness="0"
+                                        VerticalContentAlignment="Center"
+                                        Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                                        materialDesign:HintAssist.Hint="Tìm kiếm theo mã, tên khách hàng">
+                                    <TextBox.InputBindings>
+                                        <KeyBinding Key="Return" Command="{Binding SearchCommand}" />
+                                    </TextBox.InputBindings>
+                                </TextBox>
+                                <materialDesign:PackIcon Kind="Magnify" Width="18" Height="18" 
+                                                        VerticalAlignment="Center" HorizontalAlignment="Left" 
+                                                        Margin="10,0,0,0" Foreground="#757575"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- DatePicker Từ ngày -->
+                        <Border BorderThickness="1" BorderBrush="#E0E0E0" CornerRadius="4" Width="170" Height="40" Margin="0,0,16,0">
+                            <Grid>
+                                <DatePicker BorderThickness="0" Padding="0"
+                                          SelectedDate="{Binding FromDate}"
+                                          VerticalAlignment="Center"
+                                          VerticalContentAlignment="Center"
+                                           Margin="32,0,30,0"
+                                          Language="vi-VN"
+                                          SelectedDateFormat="Short"
+                                          materialDesign:HintAssist.Hint="Từ ngày">
+                                </DatePicker>
+                                <materialDesign:PackIcon Kind="CalendarMonth" Width="18" Height="18" 
+                                                        VerticalAlignment="Center" HorizontalAlignment="Left" 
+                                                        Margin="10,0,0,0" Foreground="#757575" RenderTransformOrigin="0.5,0.5">
+                                    <materialDesign:PackIcon.RenderTransform>
+                                        <TransformGroup>
+                                            <ScaleTransform/>
+                                            <SkewTransform/>
+                                            <RotateTransform Angle="-0.202"/>
+                                            <TranslateTransform/>
+                                        </TransformGroup>
+                                    </materialDesign:PackIcon.RenderTransform>
+                                </materialDesign:PackIcon>
+                                <!-- Nút xóa ngày -->
+                                <Button Style="{StaticResource MaterialDesignIconButton}" Width="24" Height="24"
+                                      Command="{Binding ClearFromDateCommand}" 
+                                      VerticalAlignment="Center" HorizontalAlignment="Right"
+                                      Margin="0,0,4,0" Padding="0">
+                                    <materialDesign:PackIcon Kind="Close" Width="14" Height="14" Foreground="#757575"/>
+                                </Button>
+                            </Grid>
+                        </Border>
+
+                        <!-- DatePicker Đến ngày -->
+                        <Border BorderThickness="1" BorderBrush="#E0E0E0" CornerRadius="4" Width="170" Height="40" Margin="0,0,16,0">
+                            <Grid>
+                                <DatePicker BorderThickness="0" Padding="0"
+                                          SelectedDate="{Binding ToDate}"
+                                          VerticalAlignment="Center"
+                                          VerticalContentAlignment="Center"
+                                          Margin="32,0,30,0"
+                                          Language="vi-VN"
+                                          SelectedDateFormat="Short"
+                                          materialDesign:HintAssist.Hint="Đến ngày">
+                                </DatePicker>
+                                <materialDesign:PackIcon Kind="CalendarMonth" Width="18" Height="18" 
+                                                        VerticalAlignment="Center" HorizontalAlignment="Left" 
+                                                        Margin="10,0,0,0" Foreground="#757575"/>
+                                <!-- Nút xóa ngày -->
+                                <Button Style="{StaticResource MaterialDesignIconButton}" Width="24" Height="24"
+                                      Command="{Binding ClearToDateCommand}" 
+                                      VerticalAlignment="Center" HorizontalAlignment="Right"
+                                      Margin="0,0,4,0" Padding="0">
+                                    <materialDesign:PackIcon Kind="Close" Width="14" Height="14" Foreground="#757575"/>
+                                </Button>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Các nút chức năng -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal">
+                        <!-- Nút tìm kiếm -->
+                        <Button Style="{StaticResource ActionButtonStyle}"
+                                Width="120"
+                                Command="{Binding SearchCommand}"
+                                Background="#2196F3"
+                                Margin="0,0,12,0"
+                                ToolTip="Tìm kiếm hóa đơn theo bộ lọc">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <materialDesign:PackIcon Kind="Search" Width="20" Height="20" Margin="0,0,8,0"/>
+                                <TextBlock Text="Tìm kiếm" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <!-- Nút làm mới -->
+                        <Button Style="{StaticResource ActionButtonStyle}"
+                                Width="120"
+                                Command="{Binding RefreshCommand}"
+                                Background="#673AB7"
+                                Margin="0,0,12,0"
+                                ToolTip="Làm mới danh sách hóa đơn và xóa bộ lọc">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <materialDesign:PackIcon Kind="Refresh" Width="20" Height="20" Margin="0,0,8,0"/>
+                                <TextBlock Text="Làm mới" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <!-- Nút xuất Excel -->
+                        <Button Style="{StaticResource ActionButtonStyle}"
+                                Width="120"
+                                Command="{Binding ExportExcelCommand}"
+                                Background="#4CAF50"
+                                ToolTip="Xuất báo cáo hóa đơn ra file Excel">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <materialDesign:PackIcon Kind="FileExcel" Width="20" Height="20" Margin="0,0,8,0"/>
+                                <TextBlock Text="Xuất Excel" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Thống kê -->
+                <Grid Grid.Row="1" Margin="0,24,0,24">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Tổng hóa đơn -->
+                    <Border Grid.Column="0" Background="#E3F2FD" Style="{StaticResource CardStyle}" Margin="0,0,12,0">
+                        <Grid Margin="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" 
+                                    Background="#BBDEFB" 
+                                    CornerRadius="8" 
+                                    Width="48" 
+                                    Height="48"
+                                    VerticalAlignment="Center">
+                                <materialDesign:PackIcon Kind="FileDocumentOutline" Width="28" Height="28" 
+                                                         Foreground="#1976D2" 
+                                                         HorizontalAlignment="Center" 
+                                                         VerticalAlignment="Center"/>
+                            </Border>
+
+                            <StackPanel Grid.Column="1" Margin="16,0,0,0">
+                                <TextBlock Text="Tổng hóa đơn" FontSize="14" FontWeight="Medium" Foreground="#757575"/>
+                                <TextBlock Text="{Binding TotalInvoices, StringFormat='{}{0:N0}'}" 
+                                           FontSize="24" 
+                                           FontWeight="Bold" 
+                                           Foreground="#1976D2"
+                                           Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Tổng doanh thu -->
+                    <Border Grid.Column="1" Background="#E8F5E9" Style="{StaticResource CardStyle}" Margin="12,0,12,0">
+                        <Grid Margin="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" 
+                                    Background="#C8E6C9" 
+                                    CornerRadius="8" 
+                                    Width="48" 
+                                    Height="48"
+                                    VerticalAlignment="Center">
+                                <materialDesign:PackIcon Kind="CurrencyUsd" Width="28" Height="28" 
+                                                         Foreground="#388E3C" 
+                                                         HorizontalAlignment="Center" 
+                                                         VerticalAlignment="Center"/>
+                            </Border>
+
+                            <StackPanel Grid.Column="1" Margin="16,0,0,0">
+                                <TextBlock Text="Doanh thu" FontSize="14" FontWeight="Medium" Foreground="#757575"/>
+                                <TextBlock Text="{Binding TotalRevenue, StringFormat='{}{0:N0} VNĐ'}" 
+                                           FontSize="24" 
+                                           FontWeight="Bold" 
+                                           Foreground="#388E3C"
+                                           Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Số khách hàng -->
+                    <Border Grid.Column="2" Background="#FFF3E0" Style="{StaticResource CardStyle}" Margin="12,0,12,0">
+                        <Grid Margin="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" 
+                                    Background="#FFE0B2" 
+                                    CornerRadius="8" 
+                                    Width="48" 
+                                    Height="48"
+                                    VerticalAlignment="Center">
+                                <materialDesign:PackIcon Kind="AccountMultiple" Width="28" Height="28" 
+                                                         Foreground="#F57C00" 
+                                                         HorizontalAlignment="Center" 
+                                                         VerticalAlignment="Center"/>
+                            </Border>
+
+                            <StackPanel Grid.Column="1" Margin="16,0,0,0">
+                                <TextBlock Text="Số khách hàng" FontSize="14" FontWeight="Medium" Foreground="#757575"/>
+                                <TextBlock Text="{Binding TotalCustomers, StringFormat='{}{0:N0}'}" 
+                                           FontSize="24" 
+                                           FontWeight="Bold" 
+                                           Foreground="#F57C00"
+                                           Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Sản phẩm đã bán -->
+                    <Border Grid.Column="3" Background="#F3E5F5" Style="{StaticResource CardStyle}" Margin="12,0,0,0">
+                        <Grid Margin="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" 
+                                    Background="#E1BEE7" 
+                                    CornerRadius="8" 
+                                    Width="48" 
+                                    Height="48"
+                                    VerticalAlignment="Center">
+                                <materialDesign:PackIcon Kind="Package" Width="28" Height="28" 
+                                                         Foreground="#8E24AA" 
+                                                         HorizontalAlignment="Center" 
+                                                         VerticalAlignment="Center"/>
+                            </Border>
+
+                            <StackPanel Grid.Column="1" Margin="16,0,0,0">
+                                <TextBlock Text="Sản phẩm đã bán" FontSize="14" FontWeight="Medium" Foreground="#757575"/>
+                                <TextBlock Text="{Binding TotalProductsSold, StringFormat='{}{0:N0}'}" 
+                                           FontSize="24" 
+                                           FontWeight="Bold" 
+                                           Foreground="#8E24AA"
+                                           Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <!-- Nội dung chính -->
+                <Grid Grid.Row="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="3*"/>
+                        <ColumnDefinition Width="2*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Danh sách hóa đơn -->
+                    <Border Grid.Column="0" Background="#F5F7FA" Style="{StaticResource CardStyle}" Margin="0,0,12,0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Text="DANH SÁCH HÓA ĐƠN" 
+                                       FontSize="16" FontWeight="Bold" 
+                                       Margin="16,16,0,8"
+                                       Foreground="{DynamicResource PrimaryHueMidBrush}"/>
+
+                            <DataGrid Grid.Row="1"
+                                      ItemsSource="{Binding HoaDonList}"
+                                      SelectedItem="{Binding SelectedHoaDon, Mode=TwoWay}"
+                                      AutoGenerateColumns="False"
+                                      IsReadOnly="True"
+                                      RowHeight="48"
+                                      CanUserAddRows="False"
+                                      CanUserDeleteRows="False"
+                                      HeadersVisibility="Column"
+                                      GridLinesVisibility="None"
+                                      materialDesign:DataGridAssist.CellPadding="10"
+                                      materialDesign:DataGridAssist.ColumnHeaderPadding="12"
+                                      BorderThickness="0"
+                                      Margin="8"
+                                      FontSize="14"
+                                      Background="Transparent"
+                                      AlternationCount="2">
+                                <DataGrid.Resources>
+                                    <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource MaterialDesignDataGridColumnHeader}">
+                                        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                        <Setter Property="Foreground" Value="{DynamicResource PrimaryHueMidBrush}"/>
+                                        <Setter Property="FontSize" Value="14"/>
+                                        <Setter Property="Background" Value="Transparent"/>
+                                        <Setter Property="Padding" Value="8,0"/>
+                                    </Style>
+                                    <Style TargetType="DataGridRow">
+                                        <Setter Property="FontWeight" Value="Normal"/>
+                                        <Setter Property="FontSize" Value="14"/>
+                                        <Setter Property="Margin" Value="0,2"/>
+                                        <Setter Property="Background" Value="White"/>
+                                        <Style.Triggers>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter Property="Background" Value="#E3F2FD"/>
+                                                <Setter Property="BorderBrush" Value="#BBDEFB"/>
+                                            </Trigger>
+                                            <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                                                <Setter Property="Background" Value="#F5F5F5"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGrid.Resources>
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Mã HĐ" Binding="{Binding MaHoaDon}" Width="60"/>
+                                    <DataGridTextColumn Header="Ngày lập" Binding="{Binding NgayLapHoaDon, StringFormat=dd/MM/yyyy HH:mm}" Width="140"/>
+                                    <DataGridTemplateColumn Header="Khách hàng" Width="auto">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding MaKhachHangNavigation.HoTenKhachHang, TargetNullValue='Khách lẻ', FallbackValue='Khách lẻ'}" 
+                                                           TextWrapping="Wrap"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTextColumn Header="Nhân viên" Binding="{Binding MaNhanVienNavigation.HoTenNhanVien}" Width="auto"/>
+                                    <DataGridTextColumn Header="Tổng tiền" Binding="{Binding TongTien, StringFormat='{}{0:N0} VNĐ'}" Width="120"/>
+                                    <DataGridTemplateColumn Width="40">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Button Style="{StaticResource MaterialDesignIconButton}" Width="24" Height="24">
+                                                    <materialDesign:PackIcon Kind="ReceiptTextOutline" 
+                                                                   Width="20" Height="20"
+                                                                   Foreground="{DynamicResource PrimaryHueMidBrush}"
+                                                                   ToolTip="Xem chi tiết hóa đơn"/>
+                                                </Button>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+
+                            <!-- Phân trang -->
+                            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,16,16">
+                                <Button Style="{StaticResource MaterialDesignIconButton}" Width="32" Height="32"
+                                        Command="{Binding PreviousPageCommand}">
+                                    <materialDesign:PackIcon Kind="ChevronLeft" Width="20" Height="20"/>
+                                </Button>
+                                <TextBlock Text="{Binding CurrentPage, StringFormat='Trang {0}'}" 
+                                           VerticalAlignment="Center" Margin="8,0"/>
+                                <TextBlock Text="{Binding TotalPage, StringFormat='/ {0}'}" 
+                                           VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <Button Style="{StaticResource MaterialDesignIconButton}" Width="32" Height="32"
+                                        Command="{Binding NextPageCommand}">
+                                    <materialDesign:PackIcon Kind="ChevronRight" Width="20" Height="20"/>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Chi tiết hóa đơn -->
+                    <Border Grid.Column="1" Background="#F5F7FA" Style="{StaticResource CardStyle}" Margin="12,0,0,0" Padding="16">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Text="CHI TIẾT HÓA ĐƠN" 
+                                       FontSize="16" FontWeight="Bold" 
+                                       Margin="0,0,0,16"
+                                       Foreground="{DynamicResource PrimaryHueMidBrush}"/>
+
+                            <Grid Grid.Row="1" Margin="0,0,0,16" Visibility="{Binding HasSelectedHoaDon, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Thông tin hóa đơn -->
+                                <StackPanel Grid.Column="0" Grid.Row="0" Margin="0,0,8,8">
+                                    <TextBlock Text="Mã hóa đơn:" FontSize="12" Foreground="#757575"/>
+                                    <TextBlock Text="{Binding SelectedHoaDon.MaHoaDon}" 
+                                               FontSize="14" 
+                                               FontWeight="SemiBold" 
+                                               Foreground="#212121"
+                                               Margin="0,4,0,0"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" Grid.Row="0" Margin="8,0,0,8">
+                                    <TextBlock Text="Ngày lập:" FontSize="12" Foreground="#757575"/>
+                                    <TextBlock Text="{Binding SelectedHoaDon.NgayLapHoaDon, StringFormat=dd/MM/yyyy HH:mm}" 
+                                               FontSize="14" 
+                                               FontWeight="SemiBold" 
+                                               Foreground="#212121"
+                                               Margin="0,4,0,0"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="0" Grid.Row="1" Margin="0,0,8,8">
+                                    <TextBlock Text="Khách hàng:" FontSize="12" Foreground="#757575"/>
+                                    <TextBlock Text="{Binding SelectedCustomerName}" 
+                                               FontSize="14" 
+                                               FontWeight="SemiBold" 
+                                               Foreground="#212121"
+                                               Margin="0,4,0,0"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" Grid.Row="1" Margin="8,0,0,8">
+                                    <TextBlock Text="SĐT:" FontSize="12" Foreground="#757575"/>
+                                    <TextBlock Text="{Binding SelectedHoaDon.MaKhachHangNavigation.SoDienThoai, TargetNullValue='-'}" 
+                                               FontSize="14" 
+                                               FontWeight="SemiBold" 
+                                               Foreground="#212121"
+                                               Margin="0,4,0,0"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="0" Grid.Row="2" Margin="0,0,8,8">
+                                    <TextBlock Text="Nhân viên:" FontSize="12" Foreground="#757575"/>
+                                    <TextBlock Text="{Binding SelectedHoaDon.MaNhanVienNavigation.HoTenNhanVien}" 
+                                               FontSize="14" 
+                                               FontWeight="SemiBold" 
+                                               Foreground="#212121"
+                                               Margin="0,4,0,0"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" Grid.Row="2" Margin="8,0,0,8">
+                                    <TextBlock Text="Khuyến mãi:" FontSize="12" Foreground="#757575"/>
+                                    <TextBlock Text="{Binding SelectedHoaDon.MaKhuyenMaiNavigation.TenKhuyenMai, TargetNullValue='Không áp dụng'}" 
+                                               FontSize="14" 
+                                               FontWeight="SemiBold" 
+                                               Foreground="#212121"
+                                               Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- Danh sách chi tiết -->
+                            <Border Grid.Row="2" Background="White" 
+                                    CornerRadius="8" 
+                                    BorderBrush="#E0E0E0" 
+                                    BorderThickness="1"
+                                    Padding="12"
+                                    Margin="0,0,0,16"
+                                   >
+                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                    <Grid>
+                                        <StackPanel>
+                                            <!-- Header -->
+                                            <Grid Margin="0,0,0,8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="60"/>
+                                                    <ColumnDefinition Width="100"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="Sản phẩm/Dịch vụ" 
+                                                           FontWeight="SemiBold" 
+                                                           FontSize="12" 
+                                                           Foreground="#757575"/>
+                                                <TextBlock Grid.Column="1" Text="SL" 
+                                                           FontWeight="SemiBold" 
+                                                           FontSize="12" 
+                                                           Foreground="#757575"
+                                                           TextAlignment="Center"/>
+                                                <TextBlock Grid.Column="2" Text="Thành tiền" 
+                                                           FontWeight="SemiBold" 
+                                                           FontSize="12" 
+                                                           Foreground="#757575"
+                                                           TextAlignment="Right"/>
+                                            </Grid>
+
+                                            <Separator Margin="0,0,0,8"/>
+
+                                            <!-- Chi tiết -->
+                                            <ItemsControl ItemsSource="{Binding ChiTietList}">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Grid Margin="0,6,0,6">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*"/>
+                                                                <ColumnDefinition Width="60"/>
+                                                                <ColumnDefinition Width="100"/>
+                                                            </Grid.ColumnDefinitions>
+                                                            <StackPanel Grid.Column="0">
+                                                                <TextBlock Text="{Binding Ten}" 
+                                                                           FontWeight="Medium" 
+                                                                           TextWrapping="Wrap"/>
+                                                                <TextBlock Text="{Binding LoaiSanPham}" 
+                                                                           FontSize="12" 
+                                                                           Foreground="#757575"/>
+                                                                <TextBlock Text="{Binding DonGia, StringFormat='{}{0:N0} VNĐ'}" 
+                                                                           FontSize="12" 
+                                                                           Foreground="#757575"/>
+                                                            </StackPanel>
+                                                            <TextBlock Grid.Column="1" 
+                                                                       Text="{Binding SoLuong}" 
+                                                                       TextAlignment="Center"
+                                                                       VerticalAlignment="Center"/>
+                                                            <TextBlock Grid.Column="2" 
+                                                                       Text="{Binding ThanhTien, StringFormat='{}{0:N0} VNĐ'}" 
+                                                                       TextAlignment="Right"
+                                                                       VerticalAlignment="Center"
+                                                                       FontWeight="SemiBold"
+                                                                       Foreground="#2E7D32"/>
+                                                        </Grid>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </StackPanel>
+
+                                        <!-- Thông báo không có chi tiết -->
+                                        <TextBlock Text="Chưa chọn hóa đơn hoặc hóa đơn không có chi tiết."
+                                                   Foreground="#757575"
+                                                   FontStyle="Italic"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"
+                                                   TextAlignment="Center"
+                                                   Visibility="{Binding HasSelectedHoaDon, Converter={StaticResource InverseBooleanToVisibilityConverter}}"
+                                                   Margin="0,50,0,0"/>
+                                    </Grid>
+                                </ScrollViewer>
+                            </Border>
+
+                            <!-- Tổng tiền và nút thao tác -->
+                            <Grid Grid.Row="3" Visibility="{Binding HasSelectedHoaDon, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="Tổng tiền:" FontSize="12" Foreground="#757575"/>
+                                    <TextBlock Text="{Binding SelectedHoaDon.TongTien, StringFormat='{}{0:N0} VNĐ'}" 
+                                               FontSize="20" 
+                                               FontWeight="Bold" 
+                                               Foreground="#2E7D32"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <Button Command="{Binding PrintHoaDonCommand}" 
+                                            CommandParameter="{Binding SelectedHoaDon}"
+                                            Style="{StaticResource MaterialDesignRaisedButton}"
+                                            Background="#2196F3"
+                                            Foreground="White"
+                                            Margin="0,0,12,0"
+                                            Padding="8,0"
+                                            Height="42"
+                                            materialDesign:ButtonAssist.CornerRadius="4">
+                                        <StackPanel Orientation="Horizontal">
+                                            <materialDesign:PackIcon Kind="Printer" Width="20" Height="20" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                            <TextBlock Text="In hóa đơn" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                        <Button.Effect>
+                                            <DropShadowEffect BlurRadius="5" ShadowDepth="1" Color="#30000000" Opacity="0.3"/>
+                                        </Button.Effect>
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

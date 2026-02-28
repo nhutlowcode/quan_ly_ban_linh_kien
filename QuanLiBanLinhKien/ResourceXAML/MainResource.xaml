@@ -1,0 +1,78 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:viewmodel="clr-namespace:QuanLiBanLinhKien.ViewModel"
+                    xmlns:converter="clr-namespace:QuanLiBanLinhKien.Converter"
+                    xmlns:local="clr-namespace:QuanLiBanLinhKien">
+
+    <viewmodel:ControlBarViewModel x:Key="ControlBarVM" />
+    <viewmodel:MainViewModel x:Key="MainVM" />
+    <viewmodel:TongquanViewModel x:Key="TongquanVM" />
+    <viewmodel:LoginViewModel x:Key="LoginVM"></viewmodel:LoginViewModel>
+    <viewmodel:KhoViewModel x:Key="KhoVM"></viewmodel:KhoViewModel>
+    <viewmodel:SanPhamViewModel x:Key="SanPhamVM"></viewmodel:SanPhamViewModel>
+    <viewmodel:DichVuViewModel x:Key="DichVuVM"></viewmodel:DichVuViewModel>
+    <viewmodel:ThongTinNhapKhoViewModel x:Key="ThongTinNhapKhoVM"></viewmodel:ThongTinNhapKhoViewModel>
+    <viewmodel:NhanVienViewModel x:Key="NhanVienVM"></viewmodel:NhanVienViewModel>
+    <viewmodel:TaiKhoanViewModel x:Key="TaiKhoanVM"></viewmodel:TaiKhoanViewModel>
+    <viewmodel:KhachHangViewModel x:Key="KhachHangVM"></viewmodel:KhachHangViewModel>
+    <viewmodel:KhuyenMaiViewModel x:Key="KhuyenMaiVM"></viewmodel:KhuyenMaiViewModel>
+    <viewmodel:NhapKhoViewModel x:Key="NhapKhoVM"></viewmodel:NhapKhoViewModel>
+    <viewmodel:DanhMucHeThongViewModel x:Key="DanhMucHeThongVM"></viewmodel:DanhMucHeThongViewModel>
+    <viewmodel:BanHangViewModel x:Key="BanHangVM"></viewmodel:BanHangViewModel>
+    <viewmodel:XemTruocHoaDonViewModel x:Key="XemTruocHoaDonVM"></viewmodel:XemTruocHoaDonViewModel>
+    <viewmodel:HoaDonViewModel x:Key="HoaDonVM"></viewmodel:HoaDonViewModel>
+    <viewmodel:KhuyenMaiNhanVienViewModel x:Key="KhuyenMaiNhanVienVM"></viewmodel:KhuyenMaiNhanVienViewModel>
+    
+    
+
+
+    <converter:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+    <converter:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    <converter:MoneyFormatConverter x:Key="MoneyFormatConverter"></converter:MoneyFormatConverter>
+
+
+    <converter:InverseBooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter"></converter:InverseBooleanToVisibilityConverter>
+    <converter:StatusColorConverter x:Key="StatusColorConverter"></converter:StatusColorConverter>
+    <converter:InverseBooleanConverter x:Key="InverseBooleanConverter"></converter:InverseBooleanConverter>
+    <converter:NullToVisibilityConverter x:Key="NullToVisibilityConverter"></converter:NullToVisibilityConverter>
+    <converter:EmptyCollectionToVisibilityConverter x:Key="EmptyCollectionToVisibilityConverter"></converter:EmptyCollectionToVisibilityConverter>
+    <converter:NotNullToBoolConverter x:Key="NotNullToBoolConverter"></converter:NotNullToBoolConverter>
+
+    <!-- Converters mới -->
+    <converter:StringEqualityToBoolConverter x:Key="StringEqualityToBoolConverter"/>
+    <converter:NumberToTrendIconConverter x:Key="NumberToTrendIconConverter"/>
+    <converter:NumberToColorConverter x:Key="NumberToColorConverter"/>
+    <converter:LowStockConverter x:Key="LowStockConverter"/>
+    <converter:StringEmptyToVisibilityConverter x:Key="StringEmptyToVisibilityConverter"/>
+    <converter:NullValueToVisibilityConverter x:Key="NullValueToVisibilityConverter"/>
+
+    <!-- Thêm các converter mới -->
+    <converter:NullToVisibilityConverter2 x:Key="NullToVisibilityConverter2"/>
+    <converter:NotNullToVisibilityConverter x:Key="NotNullToVisibilityConverter"/>
+    <converter:NameInitialsConverter x:Key="NameInitialsConverter"/>
+    <converter:CustomerTypeColorConverter x:Key="CustomerTypeColorConverter"/>
+    <converter:SystemTypeConverter x:Key="SystemTypeConverter"/>
+    <converter:SystemTypeColorConverter x:Key="SystemTypeColorConverter"/>
+
+    <!-- Converters cho giới tính và tìm kiếm -->  
+    <converter:NullOrEmptyStringToVisibilityConverter x:Key="NullOrEmptyStringToVisibilityConverter"/>
+    <converter:TrangThaiToColorConverter x:Key="TrangThaiToColorConverter"/>
+
+    <!-- Thêm các converter mới cho lịch sử mua hàng -->
+    <converter:SumProductsConverter x:Key="SumProductsConverter"/>
+    <converter:SumTotalConverter x:Key="SumTotalConverter"/>
+    <converter:InvoiceStatusColorConverter x:Key="InvoiceStatusColorConverter"/>
+    <converter:NotNullToVisibilityConverter2 x:Key="NotNullToVisibilityConverter2"/>
+    
+    
+    
+
+    <!-- Thêm các converter mới cho Tổng quan nhân viên-->
+    <converter:IndexToNumberConverter x:Key="IndexToNumberConverter"/>
+    <converter:NumberConverter x:Key="NumberConverter"/>
+    <converter:ZeroCountToVisibilityConverter x:Key="ZeroCountToVisibilityConverter"/>
+    
+    <!-- Thêm vào Resources section -->
+    <local:ItemIndexConverter x:Key="ItemIndexConverter"/>
+    
+</ResourceDictionary>

@@ -1,0 +1,460 @@
+﻿<UserControl x:Class="QuanLiBanLinhKien.UserControlUC.KhuyenMai"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:converter="clr-namespace:QuanLiBanLinhKien.Converter"
+             mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <converter:TrangThaiToColorConverter x:Key="TrangThaiToColorConverter"/>
+        <converter:StringToVisibilityConverter x:Key="StringToVisibilityConverter"/>
+
+    </UserControl.Resources>
+
+    <Grid Background="{DynamicResource MaterialDesignPaper}">
+        <Grid.ContextMenu>
+            <ContextMenu>
+                <MenuItem Header="Làm mới"
+                          Command="{Binding RefreshCommand}"
+                          FontWeight="Bold"/>
+            </ContextMenu>
+        </Grid.ContextMenu>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="49*"/>
+            <ColumnDefinition Width="851*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header Section - Cải tiến với icon và animation -->
+        <materialDesign:Card Margin="24,24,24,0" Grid.ColumnSpan="2" 
+                            Background="#F5F9FF">
+            <Border Margin="16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <materialDesign:PackIcon Kind="Tag" Width="32" Height="32" 
+                                             VerticalAlignment="Center" Foreground="#03a9f5"/>
+
+                    <StackPanel Grid.Column="1" Margin="16,0,0,0">
+                        <TextBlock Text="Quản lý khuyến mãi" FontSize="28" FontWeight="Bold" 
+                                   Foreground="#03a9f5" VerticalAlignment="Center"/>
+                        <TextBlock Text="Xem, thêm, sửa và xóa các chương trình khuyến mãi" 
+                                   Foreground="#5F6368" Margin="0,4,0,0"/>
+                    </StackPanel>
+
+                    <Button Grid.Column="2" Content="Tạo mới" Width="130" Height="44"
+                            Style="{StaticResource MaterialDesignRaisedButton}"
+                             
+                            FontWeight="Medium" FontSize="14"
+                            Foreground="White"
+                            materialDesign:ButtonProgressAssist.IsIndicatorVisible="False"
+                            Command="{Binding OpenAddPromotionCommand}">
+                        <Button.Effect>
+                            <DropShadowEffect BlurRadius="5" ShadowDepth="1" Opacity="0.3"/>
+                        </Button.Effect>
+                    </Button>
+                </Grid>
+            </Border>
+        </materialDesign:Card>
+
+        <!-- Main Content Section -->
+        <Border Grid.Row="1" Margin="24,16,24,24" Padding="0" 
+                Background="White" CornerRadius="12" 
+                BorderBrush="#E0E0E0" BorderThickness="1" Grid.ColumnSpan="2">
+            <DockPanel LastChildFill="True">
+                <!-- Filter Panel - Giữ nguyên -->
+                <materialDesign:Card DockPanel.Dock="Top" Margin="0" 
+                                     Background="#F8F9FA">
+                    <Border Margin="24,16,24,16">
+                        <StackPanel>
+                            <TextBlock Text="Bộ lọc tìm kiếm" FontWeight="Medium" FontSize="16" Margin="0,0,0,12" Foreground="#202124"/>
+                            <WrapPanel Orientation="Horizontal">
+                                <!-- TextBox tìm kiếm với icon -->
+                                <Border Width="260" Margin="0,0,16,12" CornerRadius="4" BorderThickness="1" BorderBrush="#DADCE0">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <materialDesign:PackIcon Kind="Search" Width="20" Height="20" Margin="12,0,0,0" 
+                                                                 VerticalAlignment="Center" Foreground="#5F6368"/>
+                                        <TextBox Grid.Column="1" x:Name="txtSearch" Margin="8,0,0,0" Padding="0,12,12,12"
+                                                 materialDesign:HintAssist.Hint="Tìm kiếm tên/Mức giảm"
+                                                 Style="{StaticResource MaterialDesignTextBox}"
+                                                 BorderThickness="0"
+                                                 Text="{Binding SearchKeyword, UpdateSourceTrigger=PropertyChanged}"/>
+                                    </Grid>
+                                </Border>
+
+                                <!-- DatePicker từ ngày -->
+                                <Border Width="180" Margin="0,0,16,12" CornerRadius="4" BorderThickness="1" BorderBrush="#DADCE0">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <materialDesign:PackIcon Kind="CalendarStart" Width="20" Height="20" Margin="12,0,0,0" 
+                                                                 VerticalAlignment="Center" Foreground="#5F6368"/>
+                                        <DatePicker Grid.Column="1" x:Name="dpStart" Margin="8,0,0,0" Padding="0,10,10,10"
+                                                    materialDesign:HintAssist.Hint="Từ ngày"
+                                                    Style="{StaticResource MaterialDesignDatePicker}"
+                                                    BorderThickness="0"
+                                                    SelectedDate="{Binding FilterStartDate, UpdateSourceTrigger=PropertyChanged}"/>
+                                    </Grid>
+                                </Border>
+
+                                <!-- DatePicker đến ngày -->
+                                <Border Width="180" Margin="0,0,16,12" CornerRadius="4" BorderThickness="1" BorderBrush="#DADCE0">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <materialDesign:PackIcon Kind="CalendarEnd" Width="20" Height="20" Margin="12,0,0,0" 
+                                                                 VerticalAlignment="Center" Foreground="#5F6368"/>
+                                        <DatePicker Grid.Column="1" x:Name="dpEnd" Margin="8,0,0,0" Padding="0,10,10,10"
+                                                    materialDesign:HintAssist.Hint="Đến ngày"
+                                                    Style="{StaticResource MaterialDesignDatePicker}"
+                                                    BorderThickness="0"
+                                                    SelectedDate="{Binding FilterEndDate, UpdateSourceTrigger=PropertyChanged}"/>
+                                    </Grid>
+                                </Border>
+
+                                <!-- ComboBox Trạng thái -->
+                                <Border Width="180" Margin="0,0,16,12" CornerRadius="4" BorderThickness="1" BorderBrush="#DADCE0">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <materialDesign:PackIcon Kind="ClockOutline" Width="20" Height="20" Margin="12,0,0,0" 
+                                                                 VerticalAlignment="Center" Foreground="#5F6368"/>
+                                        <ComboBox Grid.Column="1" x:Name="cbStatus" Margin="8,0,0,0" Padding="0,10,10,10"
+                                                  materialDesign:HintAssist.Hint="Trạng thái"
+                                                  Style="{StaticResource MaterialDesignComboBox}"
+                                                  BorderThickness="0"
+                                                  SelectedValue="{Binding FilterStatus, UpdateSourceTrigger=PropertyChanged}"
+                                                  SelectedValuePath="Content">
+                                            <ComboBoxItem Content="Tất cả"/>
+                                            <ComboBoxItem Content="Đang diễn ra"/>
+                                            <ComboBoxItem Content="Sắp diễn ra"/>
+                                            <ComboBoxItem Content="Đã kết thúc"/>
+                                        </ComboBox>
+                                    </Grid>
+                                </Border>
+
+                                <!-- ComboBox Loại khách hàng -->
+                                <Border Width="180" Margin="0,0,16,12" CornerRadius="4" BorderThickness="1" BorderBrush="#DADCE0">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <materialDesign:PackIcon Kind="AccountGroup" Width="20" Height="20" Margin="12,0,0,0" 
+                                                                 VerticalAlignment="Center" Foreground="#5F6368"/>
+                                        <ComboBox Grid.Column="1" x:Name="cbLoaiKhachHang" Margin="8,0,0,0" Padding="0,10,10,10"
+                                                  materialDesign:HintAssist.Hint="Loại khách hàng"
+                                                  Style="{StaticResource MaterialDesignComboBox}"
+                                                  BorderThickness="0"
+                                                  ItemsSource="{Binding LoaiKhachHangList}"
+                                                  SelectedItem="{Binding FilterLoaiKhachHang, UpdateSourceTrigger=PropertyChanged}"/>
+                                    </Grid>
+                                </Border>
+
+                                <!-- Button làm mới -->
+                                <Button Width="130" Height="40" Margin="0,0,0,12"
+                                        Style="{StaticResource MaterialDesignOutlinedButton}"
+                                        BorderBrush="#DADCE0"
+                                        Foreground="#3F51B5"
+                                        Command="{Binding RefreshCommand}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon Kind="Refresh" Width="20" Height="20" VerticalAlignment="Center" Foreground="Gray"/>
+                                        <TextBlock Text="Làm mới" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+                </materialDesign:Card>
+
+                <!-- Promotion List - Sửa thành dạng danh sách -->
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="24,16,24,16">
+                    <ItemsControl ItemsSource="{Binding KhuyenMaiList}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="0,0,0,24"
+                                        Padding="0"
+                                        Background="White"
+                                        CornerRadius="12"
+                                        BorderBrush="#E0E0E0"
+                                        BorderThickness="1"
+                                        Effect="{DynamicResource MaterialDesignElevation2}">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <!-- Header -->
+                                        <DockPanel Grid.Row="0" LastChildFill="False" Margin="0,0,0,0">
+                                            <TextBlock Text="{Binding TenKhuyenMai}" 
+                                                       FontWeight="Bold" 
+                                                       FontSize="18" 
+                                                       Foreground="#1976D2"
+                                                       Margin="24,20,0,12"
+                                                       DockPanel.Dock="Left"/>
+                                            <Border Background="{Binding TrangThai, Converter={StaticResource TrangThaiToColorConverter}}"
+                                                    CornerRadius="6"
+                                                    Padding="10,4"
+                                                    Margin="0,20,24,12"
+                                                    DockPanel.Dock="Right"
+                                                    VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding TrangThai}" Foreground="White" FontWeight="SemiBold" FontSize="13"/>
+                                            </Border>
+                                        </DockPanel>
+                                        <!-- Nội dung -->
+                                        <Grid Grid.Row="1" Margin="24,0,24,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <!-- Icon + Mức giảm -->
+                                            <StackPanel Grid.Column="0" VerticalAlignment="Top" Margin="0,0,24,0">
+                                                <Border Background="#E8F0FE" Width="56" Height="56" CornerRadius="28" HorizontalAlignment="Center">
+                                                    <materialDesign:PackIcon Kind="PercentOutline" Width="28" Height="28" Foreground="#1976D2" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                                </Border>
+                                                <TextBlock Text="{Binding MucGiam, StringFormat='{}{0:0.##}%'}"
+                                                           FontSize="20"
+                                                           FontWeight="Bold"
+                                                           Foreground="#1976D2"
+                                                           HorizontalAlignment="Center"
+                                                           Margin="0,8,0,0"/>
+                                            </StackPanel>
+                                            <!-- Thông tin -->
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Top">
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                                    <materialDesign:PackIcon Kind="AccountGroup" Width="20" Height="20" Foreground="#757575" Margin="0,0,8,0"/>
+                                                    <TextBlock Text="Áp dụng cho:" FontWeight="SemiBold" Foreground="#757575" FontSize="13"/>
+                                                    <TextBlock Text="{Binding LoaiKhachHang}" FontWeight="Bold" Foreground="#222" FontSize="13" Margin="6,0,0,0"/>
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                                    <materialDesign:PackIcon Kind="Calendar" Width="20" Height="20" Foreground="#757575" Margin="0,0,8,0"/>
+                                                    <TextBlock Text="Thời gian:" FontWeight="SemiBold" Foreground="#757575" FontSize="13"/>
+                                                    <TextBlock FontWeight="Bold" Foreground="#222" FontSize="13" Margin="6,0,0,0">
+                                                        <Run Text="{Binding NgayBatDau, StringFormat='{}{0:dd/MM/yyyy}'}"/>
+                                                        <Run Text=" - "/>
+                                                        <Run Text="{Binding NgayKetThuc, StringFormat='{}{0:dd/MM/yyyy}'}"/>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
+                                                    <materialDesign:PackIcon Kind="Information" Width="20" Height="20" Foreground="#757575" Margin="0,0,8,0"/>
+                                                    <TextBlock Text="Mô tả:" FontWeight="SemiBold" Foreground="#757575" FontSize="13"/>
+                                                    <TextBlock Text="{Binding MoTa}" FontWeight="Bold" Foreground="#222" FontSize="13" Margin="6,0,0,0" TextWrapping="Wrap" MaxWidth="400"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Grid>
+                                        <!-- Footer -->
+                                        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,24,16">
+                                            <Button Style="{StaticResource MaterialDesignOutlinedButton}"
+                                                    Foreground="#1976D2"
+                                                    BorderBrush="#1976D2"
+                                                    Height="36" MinWidth="80" Margin="0,0,8,0"
+                                                    Command="{Binding DataContext.OpenEditPromotionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    CommandParameter="{Binding}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <materialDesign:PackIcon Kind="Pencil" Width="18" Height="18" VerticalAlignment="Center" Foreground="Gray"/>
+                                                    <TextBlock Text="Sửa" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Button>
+                                            <Button Style="{StaticResource MaterialDesignOutlinedButton}"
+                                                    Foreground="#D93025"
+                                                    BorderBrush="#D93025"
+                                                    Height="36" MinWidth="80"
+                                                    Command="{Binding DataContext.DeletePromotionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    CommandParameter="{Binding}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <materialDesign:PackIcon Kind="Delete" Width="18" Height="18" VerticalAlignment="Center" Foreground="Gray"/>
+                                                    <TextBlock Text="Xóa" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Button>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <!-- Popup Thêm khuyến mãi - Cải tiến với animation và style -->
+        <Grid x:Name="popupAddPromotion"
+              Visibility="{Binding AddPopupVisibility}"
+              Background="#80000080" Grid.RowSpan="2" Grid.ColumnSpan="2" d:IsHidden="True">
+            <materialDesign:Card Width="500" Padding="0" 
+                                VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Header -->
+                    <Border Background="#03a9f5">
+                        <TextBlock Text="Thêm khuyến mãi mới" FontWeight="Medium" FontSize="20" 
+                                   Foreground="White" Margin="24,16"/>
+                    </Border>
+
+                    <!-- Content -->
+                    <StackPanel Grid.Row="1" Margin="24,16,24,16">
+                        <TextBox Margin="0,0,0,16"
+                                 materialDesign:HintAssist.Hint="Tên khuyến mãi"
+                                 Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                 Text="{Binding NewKhuyenMai.TenKhuyenMai, UpdateSourceTrigger=PropertyChanged}"/>
+
+                        <TextBox Margin="0,0,0,16"
+                                 materialDesign:HintAssist.Hint="Mức giảm (%)"
+                                 Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                 Text="{Binding NewKhuyenMai.PhanTraGiam, UpdateSourceTrigger=PropertyChanged}"/>
+
+                        <TextBox Margin="0,0,0,16"
+                                 materialDesign:HintAssist.Hint="Mô tả"
+                                 Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                 TextWrapping="Wrap" MinHeight="80"
+                                 Text="{Binding NewKhuyenMai.MoTa, UpdateSourceTrigger=PropertyChanged}"/>
+
+                        <ComboBox Margin="0,0,0,16"
+                                  materialDesign:HintAssist.Hint="Loại khách hàng áp dụng"
+                                  Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                                  ItemsSource="{Binding LoaiKhachHangList}"
+                                  SelectedItem="{Binding SelectedLoaiKhachHangForAdd, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <Grid Margin="0,0,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <DatePicker Margin="0,0,8,0" Grid.Column="0"
+                                        materialDesign:HintAssist.Hint="Ngày bắt đầu"
+                                        Style="{StaticResource MaterialDesignOutlinedDatePicker}"
+                                        SelectedDate="{Binding NewNgayBatDauDateTime, UpdateSourceTrigger=PropertyChanged}"/>
+
+                            <DatePicker Margin="8,0,0,0" Grid.Column="1"
+                                        materialDesign:HintAssist.Hint="Ngày kết thúc"
+                                        Style="{StaticResource MaterialDesignOutlinedDatePicker}"
+                                        SelectedDate="{Binding NewNgayKetThucDateTime, UpdateSourceTrigger=PropertyChanged}"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- Footer -->
+                    <Border Grid.Row="2" Background="#F5F5F5">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="24,16">
+                            <Button Content="Hủy" Style="{StaticResource MaterialDesignOutlinedButton}"
+                                    Margin="0,0,16,0" Height="40" Width="100"
+                                    Command="{Binding CancelAddPromotionCommand}"/>
+
+                            <Button Content="Thêm" Style="{StaticResource MaterialDesignRaisedButton}"
+                                    Background="#03a9f5" BorderBrush="#3F51B5"
+                                    Foreground="White" Height="40" Width="100"
+                                    Command="{Binding AddPromotionCommand}"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </materialDesign:Card>
+        </Grid>
+
+        <!-- Popup Sửa khuyến mãi - Cải tiến với animation và style -->
+        <Grid x:Name="popupEditPromotion"
+              Visibility="{Binding EditPopupVisibility}"
+              Background="#80000080" Grid.RowSpan="2" Grid.ColumnSpan="2">
+            <materialDesign:Card Width="500" Padding="0"
+                                VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Header -->
+                    <Border Background="#03a9f5">
+                        <TextBlock Text="Chỉnh sửa khuyến mãi" FontWeight="Medium" 
+                                   FontSize="20" Foreground="White" Margin="24,16"/>
+                    </Border>
+
+                    <!-- Content -->
+                    <StackPanel Grid.Row="1" Margin="24,16,24,16">
+                        <TextBox Margin="0,0,0,16"
+                                 materialDesign:HintAssist.Hint="Tên khuyến mãi"
+                                 Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                 Text="{Binding EditKhuyenMai.TenKhuyenMai, UpdateSourceTrigger=PropertyChanged}"/>
+
+                        <TextBox Margin="0,0,0,16"
+                                 materialDesign:HintAssist.Hint="Mức giảm (%)"
+                                 Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                 Text="{Binding EditKhuyenMai.PhanTraGiam, UpdateSourceTrigger=PropertyChanged}"/>
+
+                        <TextBox Margin="0,0,0,16"
+                                 materialDesign:HintAssist.Hint="Mô tả"
+                                 Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                 TextWrapping="Wrap" MinHeight="80"
+                                 Text="{Binding EditKhuyenMai.MoTa, UpdateSourceTrigger=PropertyChanged}"/>
+
+                        <ComboBox Margin="0,0,0,16"
+                                  materialDesign:HintAssist.Hint="Loại khách hàng áp dụng"
+                                  Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                                  ItemsSource="{Binding LoaiKhachHangList}"
+                                  SelectedItem="{Binding EditKhuyenMai.LoaiKhachHang, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <Grid Margin="0,0,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <DatePicker Margin="0,0,8,0" Grid.Column="0"
+                                        materialDesign:HintAssist.Hint="Ngày bắt đầu"
+                                        Style="{StaticResource MaterialDesignOutlinedDatePicker}"
+                                        SelectedDate="{Binding EditNgayBatDauDateTime, UpdateSourceTrigger=PropertyChanged}"/>
+
+                            <DatePicker Margin="8,0,0,0" Grid.Column="1"
+                                        materialDesign:HintAssist.Hint="Ngày kết thúc"
+                                        Style="{StaticResource MaterialDesignOutlinedDatePicker}"
+                                        SelectedDate="{Binding EditNgayKetThucDateTime, UpdateSourceTrigger=PropertyChanged}"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- Footer -->
+                    <Border Grid.Row="2" Background="#F5F5F5">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="24,16">
+                            <Button Content="Hủy" Style="{StaticResource MaterialDesignOutlinedButton}"
+                                    Margin="0,0,16,0" Height="40" Width="100"
+                                    Command="{Binding CancelEditPromotionCommand}"/>
+
+                            <Button Content="Lưu" Style="{StaticResource MaterialDesignRaisedButton}"
+                                    Background="#03a9f5" BorderBrush="#1976D2"
+                                    Foreground="White" Height="40" Width="100"
+                                    Command="{Binding SaveEditPromotionCommand}"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </materialDesign:Card>
+        </Grid>
+    </Grid>
+</UserControl>

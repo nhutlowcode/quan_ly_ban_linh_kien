@@ -1,0 +1,936 @@
+﻿<UserControl x:Class="QuanLiBanLinhKien.UserControlUC.TongQuanNhanVien"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:QuanLiBanLinhKien.UserControlUC"
+             xmlns:converter="clr-namespace:QuanLiBanLinhKien.Converter"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <!-- Enhanced Gradient Brushes with more vibrant colors -->
+        <LinearGradientBrush x:Key="PrimaryGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#1976D2" Offset="0"/>
+            <GradientStop Color="#42A5F5" Offset="0.5"/>
+            <GradientStop Color="#64B5F6" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="SuccessGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#43A047" Offset="0"/>
+            <GradientStop Color="#66BB6A" Offset="0.5"/>
+            <GradientStop Color="#81C784" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="WarningGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FF9800" Offset="0"/>
+            <GradientStop Color="#FFB74D" Offset="0.5"/>
+            <GradientStop Color="#FFCC02" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="InfoGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#9C27B0" Offset="0"/>
+            <GradientStop Color="#BA68C8" Offset="0.5"/>
+            <GradientStop Color="#CE93D8" Offset="1"/>
+        </LinearGradientBrush>
+
+        <!-- Modern Background Gradient -->
+        <LinearGradientBrush x:Key="ModernBackground" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#F8FAFC" Offset="0"/>
+            <GradientStop Color="#E2E8F0" Offset="1"/>
+        </LinearGradientBrush>
+
+        <!-- Enhanced Card Backgrounds -->
+        <LinearGradientBrush x:Key="BlueCardBackground" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#EBF8FF" Offset="0"/>
+            <GradientStop Color="#DBEAFE" Offset="0.5"/>
+            <GradientStop Color="#BFDBFE" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="GreenCardBackground" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#F0FDF4" Offset="0"/>
+            <GradientStop Color="#DCFCE7" Offset="0.5"/>
+            <GradientStop Color="#BBF7D0" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="OrangeCardBackground" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FFFBEB" Offset="0"/>
+            <GradientStop Color="#FEF3C7" Offset="0.5"/>
+            <GradientStop Color="#FDE68A" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="PurpleCardBackground" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FAF5FF" Offset="0"/>
+            <GradientStop Color="#F3E8FF" Offset="0.5"/>
+            <GradientStop Color="#E9D5FF" Offset="1"/>
+        </LinearGradientBrush>
+
+        <!-- Converters -->
+        <converter:IndexToNumberConverter x:Key="IndexToNumberConverter"/>
+        <BooleanToVisibilityConverter x:Key="BoolToVisConverter"/>
+
+        <!-- Enhanced Card Style with better shadows and animations -->
+        <Style x:Key="ModernCard" TargetType="materialDesign:Card">
+            <Setter Property="Margin" Value="6"/>
+            <Setter Property="UniformCornerRadius" Value="12"/>
+            <Setter Property="materialDesign:ElevationAssist.Elevation" Value="Dp4"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#E2E8F0" BlurRadius="8" ShadowDepth="2" Opacity="0.3"/>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="materialDesign:ElevationAssist.Elevation" Value="Dp6"/>
+                    <Setter Property="Effect">
+                        <Setter.Value>
+                            <DropShadowEffect Color="#CBD5E1" BlurRadius="12" ShadowDepth="4" Opacity="0.4"/>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Enhanced Header Text Style -->
+        <Style x:Key="ModernHeaderStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
+            <Setter Property="Foreground">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#1E40AF" Offset="0"/>
+                        <GradientStop Color="#3B82F6" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Enhanced Stat Number Style with better typography -->
+        <Style x:Key="ModernStatNumber" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="24"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,8,0,4"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#E5E7EB" BlurRadius="2" ShadowDepth="1" Opacity="0.5"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Enhanced Section Title Style -->
+        <Style x:Key="ModernSectionTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+        </Style>
+
+        <!-- Enhanced Clickable Item Style with smooth animations -->
+        <Style x:Key="ModernClickableItem" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#F1F5F9" BlurRadius="4" ShadowDepth="1" Opacity="0.3"/>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#F8FAFC"/>
+                    <Setter Property="BorderBrush" Value="#E2E8F0"/>
+                    <Setter Property="Effect">
+                        <Setter.Value>
+                            <DropShadowEffect Color="#CBD5E1" BlurRadius="6" ShadowDepth="2" Opacity="0.4"/>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Enhanced Button Style -->
+        <Style x:Key="ModernButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatButton}">
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#E5E7EB" BlurRadius="3" ShadowDepth="1" Opacity="0.3"/>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Effect">
+                        <Setter.Value>
+                            <DropShadowEffect Color="#D1D5DB" BlurRadius="5" ShadowDepth="2" Opacity="0.4"/>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Animated loading style -->
+        <Storyboard x:Key="LoadingAnimation" RepeatBehavior="Forever">
+            <DoubleAnimation Storyboard.TargetName="LoadingIcon" 
+                           Storyboard.TargetProperty="RenderTransform.Angle" 
+                           From="0" To="360" Duration="0:0:1"/>
+        </Storyboard>
+    </UserControl.Resources>
+
+    <!-- Main Container with enhanced styling -->
+    <Grid>
+        <materialDesign:Card Margin="4" 
+                             UniformCornerRadius="16" 
+                             materialDesign:ElevationAssist.Elevation="Dp6">
+            <materialDesign:Card.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#FFFFFF" Offset="0"/>
+                    <GradientStop Color="#F8FAFC" Offset="1"/>
+                </LinearGradientBrush>
+            </materialDesign:Card.Background>
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto" 
+                          HorizontalScrollBarVisibility="Disabled" 
+                          Padding="12,8"
+                          materialDesign:ScrollViewerAssist.IsAutoHideEnabled="True">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Enhanced Header Section -->
+                    <materialDesign:Card Grid.Row="0" 
+                                         Margin="0,0,0,12" 
+                                         UniformCornerRadius="12"
+                                         materialDesign:ElevationAssist.Elevation="Dp3">
+                        <materialDesign:Card.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#FFFFFF" Offset="0"/>
+                                <GradientStop Color="#F1F5F9" Offset="1"/>
+                            </LinearGradientBrush>
+                        </materialDesign:Card.Background>
+                        <Grid Margin="16,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Enhanced Employee Profile -->
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <!-- Modern Avatar with gradient -->
+                                <Border Width="36" Height="36" CornerRadius="18" Margin="0,0,12,0">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#3B82F6" Offset="0"/>
+                                            <GradientStop Color="#1D4ED8" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <Border.Effect>
+                                        <DropShadowEffect Color="#93C5FD" BlurRadius="6" ShadowDepth="2" Opacity="0.4"/>
+                                    </Border.Effect>
+                                    <materialDesign:PackIcon Kind="AccountCircle" Width="24" Height="24" 
+                                                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                           Foreground="White" Margin="0"/>
+                                </Border>
+
+                                <!-- Enhanced Employee Details -->
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding TenNhanVien}" 
+                                             Style="{StaticResource ModernHeaderStyle}"/>
+                                    <TextBlock Text="{Binding ChucVu}" 
+                                             FontSize="12" 
+                                             Foreground="#64748B"
+                                             FontWeight="Medium"/>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <!-- Enhanced Refresh Button -->
+                            <Button Grid.Column="1" 
+                                    Command="{Binding RefreshCommand}"
+                                    Style="{StaticResource ModernButton}" 
+                                    Foreground="#10B981"
+                                    Margin="8,0"
+                                    ToolTip="Làm mới dữ liệu">
+                                <StackPanel Orientation="Horizontal">
+                                    <materialDesign:PackIcon Kind="Refresh" Width="16" Height="16" VerticalAlignment="Center" Foreground="#10B981"/>
+                                    <TextBlock Text="Làm mới" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+
+                            <!-- Enhanced Logout Button -->
+                            <Button Grid.Column="2" 
+                                    Command="{Binding LogoutCommand}"
+                                    Style="{StaticResource ModernButton}" 
+                                    Foreground="#03a9f5"
+                                    Margin="4,0"
+                                    ToolTip="Đăng xuất">
+                                <StackPanel Orientation="Horizontal">
+                                    <materialDesign:PackIcon Kind="Logout" Width="16" Height="16" VerticalAlignment="Center" Foreground="#03a9f5"/>
+                                    <TextBlock Text="Đăng xuất" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+                    </materialDesign:Card>
+
+                    <!-- Enhanced Statistics Cards -->
+                    <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,12">
+
+                        <!-- Enhanced Today's Invoices Card -->
+                        <materialDesign:Card Style="{StaticResource ModernCard}">
+                            <materialDesign:Card.Background>
+                                <StaticResource ResourceKey="BlueCardBackground"/>
+                            </materialDesign:Card.Background>
+                            <Grid Margin="12,16">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Enhanced Icon with animation -->
+                                <Border Grid.Row="0" Width="32" Height="32" CornerRadius="16" HorizontalAlignment="Center">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#2563EB" Offset="0"/>
+                                            <GradientStop Color="#1D4ED8" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <Border.Effect>
+                                        <DropShadowEffect Color="#93C5FD" BlurRadius="6" ShadowDepth="2" Opacity="0.4"/>
+                                    </Border.Effect>
+                                    <materialDesign:PackIcon Kind="FileDocumentOutline" 
+                                                           Width="18" Height="18" 
+                                                           Foreground="White" 
+                                                           HorizontalAlignment="Center" 
+                                                           VerticalAlignment="Center" Margin="0"/>
+                                </Border>
+
+                                <TextBlock Text="{Binding HoaDonHomNay}" 
+                                         Grid.Row="1" 
+                                         Style="{StaticResource ModernStatNumber}"
+                                         Foreground="#1E40AF"/>
+
+                                <TextBlock Grid.Row="2" 
+                                         Text="Hóa đơn hôm nay" 
+                                         FontSize="11" 
+                                         FontWeight="Medium"
+                                         HorizontalAlignment="Center"
+                                         Foreground="#3730A3"
+                                         TextAlignment="Center"/>
+                            </Grid>
+                        </materialDesign:Card>
+
+                        <!-- Enhanced Revenue Card -->
+                        <materialDesign:Card Style="{StaticResource ModernCard}">
+                            <materialDesign:Card.Background>
+                                <StaticResource ResourceKey="GreenCardBackground"/>
+                            </materialDesign:Card.Background>
+                            <Grid Margin="12,16">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <Border Grid.Row="0" Width="32" Height="32" CornerRadius="16" HorizontalAlignment="Center">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#059669" Offset="0"/>
+                                            <GradientStop Color="#047857" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <Border.Effect>
+                                        <DropShadowEffect Color="#86EFAC" BlurRadius="6" ShadowDepth="2" Opacity="0.4"/>
+                                    </Border.Effect>
+                                    <materialDesign:PackIcon Kind="CashMultiple" 
+                                                           Width="18" Height="18" 
+                                                           Foreground="White" 
+                                                           HorizontalAlignment="Center" 
+                                                           VerticalAlignment="Center" Margin="0"/>
+                                </Border>
+
+                                <TextBlock Text="{Binding DoanhThuCaNhan, StringFormat=\{0:N0\} đ}" 
+                                         Grid.Row="1" 
+                                         Style="{StaticResource ModernStatNumber}"
+                                         Foreground="#065F46"
+                                         FontSize="18"/>
+
+                                <TextBlock Grid.Row="2" 
+                                         Text="Doanh thu cá nhân" 
+                                         FontSize="11" 
+                                         FontWeight="Medium"
+                                         HorizontalAlignment="Center"
+                                         Foreground="#064E3B"
+                                         TextAlignment="Center"/>
+                            </Grid>
+                        </materialDesign:Card>
+
+                        <!-- Enhanced Products Sold Card -->
+                        <materialDesign:Card Style="{StaticResource ModernCard}">
+                            <materialDesign:Card.Background>
+                                <StaticResource ResourceKey="OrangeCardBackground"/>
+                            </materialDesign:Card.Background>
+                            <Grid Margin="12,16">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <Border Grid.Row="0" Width="32" Height="32" CornerRadius="16" HorizontalAlignment="Center">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#D97706" Offset="0"/>
+                                            <GradientStop Color="#B45309" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <Border.Effect>
+                                        <DropShadowEffect Color="#FCD34D" BlurRadius="6" ShadowDepth="2" Opacity="0.4"/>
+                                    </Border.Effect>
+                                    <materialDesign:PackIcon Kind="PackageVariant" 
+                                                           Width="18" Height="18" 
+                                                           Foreground="White" 
+                                                           HorizontalAlignment="Center" 
+                                                           VerticalAlignment="Center" Margin="0"/>
+                                </Border>
+
+                                <TextBlock Text="{Binding SanPhamDaBan}" 
+                                         Grid.Row="1" 
+                                         Style="{StaticResource ModernStatNumber}"
+                                         Foreground="#92400E"/>
+
+                                <TextBlock Grid.Row="2" 
+                                         Text="Sản phẩm đã bán" 
+                                         FontSize="11" 
+                                         FontWeight="Medium"
+                                         HorizontalAlignment="Center"
+                                         Foreground="#78350F"
+                                         TextAlignment="Center"/>
+                            </Grid>
+                        </materialDesign:Card>
+
+                        <!-- Enhanced New Customers Card -->
+                        <materialDesign:Card Style="{StaticResource ModernCard}">
+                            <materialDesign:Card.Background>
+                                <StaticResource ResourceKey="PurpleCardBackground"/>
+                            </materialDesign:Card.Background>
+                            <Grid Margin="12,16">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <Border Grid.Row="0" Width="32" Height="32" CornerRadius="16" HorizontalAlignment="Center">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#7C3AED" Offset="0"/>
+                                            <GradientStop Color="#5B21B6" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <Border.Effect>
+                                        <DropShadowEffect Color="#C4B5FD" BlurRadius="6" ShadowDepth="2" Opacity="0.4"/>
+                                    </Border.Effect>
+                                    <materialDesign:PackIcon Kind="AccountGroup" 
+                                                           Width="18" Height="18" 
+                                                           Foreground="White" 
+                                                           HorizontalAlignment="Center" 
+                                                           VerticalAlignment="Center" Margin="0"/>
+                                </Border>
+
+                                <TextBlock Text="{Binding KhachHangMoi}" 
+                                         Grid.Row="1" 
+                                         Style="{StaticResource ModernStatNumber}"
+                                         Foreground="#581C87"/>
+
+                                <TextBlock Grid.Row="2" 
+                                         Text="Khách hàng mới" 
+                                         FontSize="11" 
+                                         FontWeight="Medium"
+                                         HorizontalAlignment="Center"
+                                         Foreground="#4C1D95"
+                                         TextAlignment="Center"/>
+                            </Grid>
+                        </materialDesign:Card>
+                    </UniformGrid>
+
+                    <!-- Enhanced Main Content Grid -->
+                    <Grid Grid.Row="2">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="8"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Enhanced Top Row: Products (Wide) + Customers + Services -->
+                        <Grid Grid.Row="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="8"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="8"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Enhanced Top Products Section -->
+                            <materialDesign:Card Grid.Column="0" Style="{StaticResource ModernCard}">
+                                <materialDesign:Card.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#EFF6FF" Offset="0"/>
+                                        <GradientStop Color="#DBEAFE" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </materialDesign:Card.Background>
+                                <Grid Margin="12">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+
+                                    <!-- Enhanced Header -->
+                                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                                        <Border Width="24" Height="24" CornerRadius="12" VerticalAlignment="Center">
+                                            <Border.Background>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                    <GradientStop Color="#3B82F6" Offset="0"/>
+                                                    <GradientStop Color="#1D4ED8" Offset="1"/>
+                                                </LinearGradientBrush>
+                                            </Border.Background>
+                                            <materialDesign:PackIcon Kind="Star" 
+                                                                   Width="14" Height="14" 
+                                                                   Foreground="White" 
+                                                                   VerticalAlignment="Center"
+                                                                   HorizontalAlignment="Center" Margin="0"/>
+                                        </Border>
+                                        <TextBlock Text="Top sản phẩm bán chạy" 
+                                                 Margin="8,0,0,0" 
+                                                 Style="{StaticResource ModernSectionTitle}"
+                                                 Foreground="#1E40AF" 
+                                                 VerticalAlignment="Center"
+                                                 FontWeight="Bold"/>
+                                    </StackPanel>
+
+                                    <!-- Enhanced Products List -->
+                                    <ScrollViewer Grid.Row="1" 
+                                                  VerticalScrollBarVisibility="Auto" 
+                                                  HorizontalScrollBarVisibility="Disabled"
+                                                  CanContentScroll="True"
+                                                  materialDesign:ScrollViewerAssist.IsAutoHideEnabled="True">
+                                        <ItemsControl ItemsSource="{Binding TopSanPhamBanChay}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Style="{StaticResource ModernClickableItem}">
+                                                        <Border.InputBindings>
+                                                            <MouseBinding MouseAction="LeftClick" 
+                                                                        Command="{Binding DataContext.ViewProductDetailCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                                        CommandParameter="{Binding}"/>
+                                                        </Border.InputBindings>
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*"/>
+                                                                <ColumnDefinition Width="Auto"/>
+                                                            </Grid.ColumnDefinitions>
+
+                                                            <TextBlock Grid.Column="0"
+                                                                       Text="{Binding TenSanPham}" 
+                                                                       FontSize="12" 
+                                                                       FontWeight="SemiBold"
+                                                                       Foreground="#1E40AF"
+                                                                       TextTrimming="CharacterEllipsis"
+                                                                       VerticalAlignment="Center"/>
+
+                                                            <Border Grid.Column="1"
+                                                                    CornerRadius="12"
+                                                                    Padding="10,4"
+                                                                    Background="#DCFCE7"
+                                                                    BorderBrush="#16A34A"
+                                                                    BorderThickness="1">
+                                                                <TextBlock Text="{Binding SoLuongBan}" 
+                                                                         FontSize="11" 
+                                                                         Foreground="#15803D"
+                                                                         FontWeight="Bold"/>
+                                                            </Border>
+                                                        </Grid>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+                                </Grid>
+                            </materialDesign:Card>
+
+                            <!-- Enhanced Customer Ranking Section -->
+                            <materialDesign:Card Grid.Column="2" Style="{StaticResource ModernCard}">
+                                <materialDesign:Card.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#FDF2F8" Offset="0"/>
+                                        <GradientStop Color="#FCE7F3" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </materialDesign:Card.Background>
+                                <Grid Margin="12">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+
+                                    <!-- Enhanced Header -->
+                                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                                        <Border Width="24" Height="24" CornerRadius="12" VerticalAlignment="Center">
+                                            <Border.Background>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                    <GradientStop Color="#EC4899" Offset="0"/>
+                                                    <GradientStop Color="#BE185D" Offset="1"/>
+                                                </LinearGradientBrush>
+                                            </Border.Background>
+                                            <materialDesign:PackIcon Kind="Crown" 
+                                                                   Width="14" Height="14" 
+                                                                   Foreground="White" 
+                                                                   VerticalAlignment="Center"
+                                                                   HorizontalAlignment="Center" Margin="0"/>
+                                        </Border>
+                                        <TextBlock Text="Xếp hạng khách hàng" 
+                                                 Margin="8,0,0,0" 
+                                                 Style="{StaticResource ModernSectionTitle}"
+                                                 Foreground="#BE185D" 
+                                                 VerticalAlignment="Center"
+                                                 FontWeight="Bold"/>
+                                    </StackPanel>
+
+                                    <!-- Enhanced Customer List -->
+                                    <ScrollViewer Grid.Row="1" 
+                                                  VerticalScrollBarVisibility="Auto" 
+                                                  HorizontalScrollBarVisibility="Disabled"
+                                                  CanContentScroll="True"
+                                                  materialDesign:ScrollViewerAssist.IsAutoHideEnabled="True">
+                                        <ItemsControl ItemsSource="{Binding XepHangKhachHang}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Style="{StaticResource ModernClickableItem}">
+                                                        <Border.InputBindings>
+                                                            <MouseBinding MouseAction="LeftClick" 
+                                                                        Command="{Binding DataContext.ViewCustomerDetailCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                                        CommandParameter="{Binding}"/>
+                                                        </Border.InputBindings>
+                                                        <StackPanel>
+                                                            <TextBlock Text="{Binding TenKhachHang}" 
+                                                                       FontSize="12" 
+                                                                       FontWeight="SemiBold"
+                                                                       Foreground="#BE185D"
+                                                                       TextTrimming="CharacterEllipsis"
+                                                                       Margin="0,0,0,4"/>
+
+                                                            <TextBlock Text="{Binding TongDoanhSo, StringFormat=\{0:N0\}đ}" 
+                                                                     FontSize="11" 
+                                                                     Foreground="#059669"
+                                                                     FontWeight="Bold"/>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+                                </Grid>
+                            </materialDesign:Card>
+
+                            <!-- Enhanced Featured Services Section -->
+                            <materialDesign:Card Grid.Column="4" Style="{StaticResource ModernCard}">
+                                <materialDesign:Card.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#F0FDF4" Offset="0"/>
+                                        <GradientStop Color="#DCFCE7" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </materialDesign:Card.Background>
+                                <Grid Margin="12">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+
+                                    <!-- Enhanced Header -->
+                                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                                        <Border Width="24" Height="24" CornerRadius="12" VerticalAlignment="Center">
+                                            <Border.Background>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                    <GradientStop Color="#16A34A" Offset="0"/>
+                                                    <GradientStop Color="#15803D" Offset="1"/>
+                                                </LinearGradientBrush>
+                                            </Border.Background>
+                                            <materialDesign:PackIcon Kind="StarCircle" 
+                                                                   Width="14" Height="14" 
+                                                                   Foreground="White" 
+                                                                   VerticalAlignment="Center"
+                                                                   HorizontalAlignment="Center" Margin="0"/>
+                                        </Border>
+                                        <TextBlock Text="Dịch vụ nổi bật" 
+                                                 Margin="8,0,0,0" 
+                                                 Style="{StaticResource ModernSectionTitle}"
+                                                 Foreground="#15803D" 
+                                                 VerticalAlignment="Center"
+                                                 FontWeight="Bold"/>
+                                    </StackPanel>
+
+                                    <!-- Enhanced Services List -->
+                                    <ScrollViewer Grid.Row="1" 
+                                                  VerticalScrollBarVisibility="Auto" 
+                                                  HorizontalScrollBarVisibility="Disabled"
+                                                  CanContentScroll="True"
+                                                  materialDesign:ScrollViewerAssist.IsAutoHideEnabled="True">
+                                        <ItemsControl ItemsSource="{Binding DichVuNoiBat}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Style="{StaticResource ModernClickableItem}">
+                                                        <Border.InputBindings>
+                                                            <MouseBinding MouseAction="LeftClick" 
+                                                                        Command="{Binding DataContext.ViewServiceDetailCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                                        CommandParameter="{Binding}"/>
+                                                        </Border.InputBindings>
+                                                        <StackPanel>
+                                                            <TextBlock Text="{Binding TenDichVu}" 
+                                                                       FontSize="12" 
+                                                                       FontWeight="SemiBold"
+                                                                       Foreground="#15803D"
+                                                                       TextTrimming="CharacterEllipsis"
+                                                                       Margin="0,0,0,4"/>
+
+                                                            <TextBlock Text="{Binding GiaDichVu, StringFormat=\{0:N0\}đ}" 
+                                                                     FontSize="11" 
+                                                                     Foreground="#166534"
+                                                                     FontWeight="Bold"/>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+                                </Grid>
+                            </materialDesign:Card>
+                        </Grid>
+
+                        <!-- Enhanced Bottom Row: Notifications + Promotions -->
+                        <Grid Grid.Row="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Enhanced Inventory Warnings -->
+                            <materialDesign:Card Grid.Column="0" Style="{StaticResource ModernCard}">
+                                <materialDesign:Card.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#FFFBEB" Offset="0"/>
+                                        <GradientStop Color="#FEF3C7" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </materialDesign:Card.Background>
+                                <Grid Margin="12">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+
+                                    <!-- Enhanced Header -->
+                                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                                        <Border Width="24" Height="24" CornerRadius="12" VerticalAlignment="Center">
+                                            <Border.Background>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                    <GradientStop Color="#F59E0B" Offset="0"/>
+                                                    <GradientStop Color="#D97706" Offset="1"/>
+                                                </LinearGradientBrush>
+                                            </Border.Background>
+                                            <materialDesign:PackIcon Kind="AlertCircle" 
+                                                                   Width="14" Height="14" 
+                                                                   Foreground="White" 
+                                                                   VerticalAlignment="Center"
+                                                                   HorizontalAlignment="Center" Margin="0"/>
+                                        </Border>
+                                        <TextBlock Text="Cảnh báo tồn kho thấp" 
+                                                 Margin="8,0,0,0" 
+                                                 Style="{StaticResource ModernSectionTitle}"
+                                                 Foreground="#D97706" 
+                                                 VerticalAlignment="Center"
+                                                 FontWeight="Bold"/>
+                                    </StackPanel>
+
+                                    <!-- Enhanced Inventory Warnings -->
+                                    <ScrollViewer Grid.Row="1" 
+                                                  VerticalScrollBarVisibility="Auto" 
+                                                  HorizontalScrollBarVisibility="Disabled"
+                                                  CanContentScroll="True"
+                                                  materialDesign:ScrollViewerAssist.IsAutoHideEnabled="True">
+                                        <ItemsControl ItemsSource="{Binding ThongBaoHeThong}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Background="#FEF3C7" 
+                                                            CornerRadius="8" 
+                                                            Margin="0,0,0,6" 
+                                                            Padding="12,8"
+                                                            BorderBrush="#F59E0B"
+                                                            BorderThickness="1">
+                                                        <Border.Style>
+                                                            <Style TargetType="Border">
+                                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                                <Setter Property="CornerRadius" Value="8"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding LoaiThongBao}" Value="CanhBao">
+                                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Border.Style>
+                                                        <StackPanel>
+                                                            <TextBlock Text="{Binding Title}" 
+                                                                     FontWeight="Bold"
+                                                                     FontSize="12"
+                                                                     Foreground="#B45309"
+                                                                     Margin="0,0,0,4"/>
+
+                                                            <TextBlock Text="{Binding Message}" 
+                                                                     TextWrapping="Wrap" 
+                                                                     FontSize="11"
+                                                                     Foreground="#92400E"
+                                                                     LineHeight="16"/>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+                                </Grid>
+                            </materialDesign:Card>
+
+                            <!-- Enhanced Current Promotions -->
+                            <materialDesign:Card Grid.Column="2" Style="{StaticResource ModernCard}">
+                                <materialDesign:Card.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#FAF5FF" Offset="0"/>
+                                        <GradientStop Color="#F3E8FF" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </materialDesign:Card.Background>
+                                <Grid Margin="12">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+
+                                    <!-- Enhanced Header -->
+                                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                                        <Border Width="24" Height="24" CornerRadius="12" VerticalAlignment="Center">
+                                            <Border.Background>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                    <GradientStop Color="#8B5CF6" Offset="0"/>
+                                                    <GradientStop Color="#7C3AED" Offset="1"/>
+                                                </LinearGradientBrush>
+                                            </Border.Background>
+                                            <materialDesign:PackIcon Kind="TagMultiple" 
+                                                                   Width="14" Height="14" 
+                                                                   Foreground="White" 
+                                                                   VerticalAlignment="Center"
+                                                                   HorizontalAlignment="Center" Margin="0"/>
+                                        </Border>
+                                        <TextBlock Text="Khuyến mãi hiện tại" 
+                                                 Margin="8,0,0,0" 
+                                                 Style="{StaticResource ModernSectionTitle}"
+                                                 Foreground="#7C3AED" 
+                                                 VerticalAlignment="Center"
+                                                 FontWeight="Bold"/>
+                                    </StackPanel>
+
+                                    <!-- Enhanced Promotions -->
+                                    <ScrollViewer Grid.Row="1" 
+                                                  VerticalScrollBarVisibility="Auto" 
+                                                  HorizontalScrollBarVisibility="Disabled"
+                                                  CanContentScroll="True"
+                                                  materialDesign:ScrollViewerAssist.IsAutoHideEnabled="True">
+                                        <ItemsControl ItemsSource="{Binding ThongBaoHeThong}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Background="#F3E8FF" 
+                                                            CornerRadius="8" 
+                                                            Margin="0,0,0,6" 
+                                                            Padding="12,8"
+                                                            BorderBrush="#8B5CF6"
+                                                            BorderThickness="1">
+                                                        <Border.Style>
+                                                            <Style TargetType="Border">
+                                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                                <Setter Property="CornerRadius" Value="8"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding LoaiThongBao}" Value="KhuyenMai">
+                                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding LoaiThongBao}" Value="ThongTin">
+                                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Border.Style>
+                                                        <StackPanel>
+                                                            <TextBlock Text="{Binding Title}" 
+                                                                     FontWeight="Bold"
+                                                                     FontSize="12"
+                                                                     Foreground="#6D28D9"
+                                                                     Margin="0,0,0,4"/>
+
+                                                            <TextBlock Text="{Binding Message}" 
+                                                                     TextWrapping="Wrap" 
+                                                                     FontSize="11"
+                                                                     Foreground="#581C87"
+                                                                     LineHeight="16"/>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+                                </Grid>
+                            </materialDesign:Card>
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </ScrollViewer>
+        </materialDesign:Card>
+
+        <!-- Enhanced Loading Overlay with better animation -->
+        <Border Background="#90000000" 
+                Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisConverter}}"
+                VerticalAlignment="Stretch" 
+                HorizontalAlignment="Stretch"
+                CornerRadius="16" d:IsHidden="True">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <materialDesign:PackIcon x:Name="LoadingIcon"
+                                       Kind="Loading" 
+                                       Width="60" Height="60" 
+                                       Foreground="White"
+                                       HorizontalAlignment="Center">
+                    <materialDesign:PackIcon.RenderTransform>
+                        <RotateTransform />
+                    </materialDesign:PackIcon.RenderTransform>
+                    <materialDesign:PackIcon.Triggers>
+                        <EventTrigger RoutedEvent="Loaded">
+                            <BeginStoryboard Storyboard="{StaticResource LoadingAnimation}"/>
+                        </EventTrigger>
+                    </materialDesign:PackIcon.Triggers>
+                </materialDesign:PackIcon>
+                <TextBlock Text="Đang tải dữ liệu..." 
+                         Foreground="White" 
+                         FontSize="18" 
+                         FontWeight="Medium"
+                         Margin="0,16,0,0"
+                         HorizontalAlignment="Center"
+                         Effect="{x:Null}"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
